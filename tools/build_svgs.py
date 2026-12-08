@@ -173,31 +173,52 @@ def typing_animation(lines, x0, y, size, cycle_per_line=4.6, color=INK, cursor_c
 
 
 def hero():
-    """Quiet, professional banner: name, role, one-line pitch, typing line."""
-    W, H = 1200, 260
+    """Professional banner: identity on the left, three key facts on the right."""
+    W, H = 1200, 290
     lines = [
         "building agentic systems that hold up in production",
         "multi-agent orchestration · RAG · tool use · MCP",
         "evaluating LLMs against ground truth",
     ]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Abhay Agarwal, Software Engineer and AI Engineer">
+    facts = [
+        ("EXPERIENCE", "Software Engineer Intern · EmployLabs"),
+        ("FOCUS", "Agentic AI · RAG · LLM Evaluation"),
+        ("EDUCATION", "B.Tech · MNNIT Allahabad"),
+    ]
+    div_x, fx = 790, 830
+    fact_svg = []
+    for i, (label, value) in enumerate(facts):
+        y = 92 + i * 64
+        fact_svg.append(
+            f'<text x="{fx}" y="{y}" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="2" fill="#6b7488">{label}</text>'
+            f'<text x="{fx}" y="{y + 25}" font-family="{SANS}" font-weight="500" font-size="17" fill="#dbe2ee">{escape(value)}</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Abhay Agarwal, Software Engineer and AI Engineer. Experience: Software Engineer Intern at EmployLabs. Focus: Agentic AI, RAG, LLM evaluation. Education: B.Tech, MNNIT Allahabad.">
   <title>Abhay Agarwal · Software Engineer · AI Engineer</title>
-  <style>{font_css("inter-400", "inter-700", "mono-400", "mono-500")}</style>
+  <style>{font_css("inter-400", "inter-500", "inter-700", "mono-400", "mono-500")}</style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f17"/><stop offset="1" stop-color="#111a2e"/></linearGradient>
-    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity="0"/><stop offset=".5" stop-color="{ACCENT}" stop-opacity=".7"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0f1729"/></linearGradient>
+    <radialGradient id="glow" cx="1" cy="0" r="1"><stop offset="0" stop-color="#5b6cff" stop-opacity=".22"/><stop offset=".6" stop-color="#5b6cff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity="0"/><stop offset=".5" stop-color="{ACCENT}" stop-opacity=".75"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="name" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6deff"/></linearGradient>
+    <clipPath id="c"><rect width="{W}" height="{H}" rx="16"/></clipPath>
   </defs>
-  <rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>
+  <g clip-path="url(#c)">
+    <rect width="{W}" height="{H}" fill="url(#bg)"/>
+    <rect width="{W}" height="{H}" fill="url(#glow)"/>
+    <rect x="0" y="{H - 2}" width="{W}" height="2" fill="url(#edge)"/>
+  </g>
   <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
-  <rect x="0" y="{H - 2}" width="{W}" height="2" fill="url(#edge)"/>
 
-  <text x="64" y="78" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2.5" fill="{ACCENT}">SOFTWARE ENGINEER  ·  AI ENGINEER</text>
-  <text x="61" y="140" font-family="{SANS}" font-weight="700" font-size="56" letter-spacing="-1.2" fill="#f0f6fc">Abhay Agarwal</text>
-  <text x="64" y="178" font-family="{SANS}" font-size="19" fill="{MUTED}">I build agentic AI systems, and the evaluations that prove they work.</text>
-  <text x="64" y="218" font-family="{MONO}" font-size="15" fill="#5d6675">›</text>
-  {typing_animation(lines, 82, 218, 15, color="#c9d1d9")}
+  <rect x="64" y="72" width="20" height="2" rx="1" fill="{ACCENT}"/>
+  <text x="96" y="78" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2.5" fill="{ACCENT}">SOFTWARE ENGINEER  ·  AI ENGINEER</text>
+  <text x="60" y="148" font-family="{SANS}" font-weight="700" font-size="60" letter-spacing="-1.4" fill="url(#name)">Abhay Agarwal</text>
+  <text x="64" y="190" font-family="{SANS}" font-size="19" fill="{MUTED}">I build agentic AI systems, and the evaluations that prove they work.</text>
+  <rect x="64" y="214" width="660" height="40" rx="10" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".07"/>
+  <text x="82" y="239" font-family="{MONO}" font-size="15" fill="{ACCENT}">›</text>
+  {typing_animation(lines, 100, 239, 15, color="#c9d1d9")}
 
-  <text x="{W - 64}" y="78" text-anchor="end" font-family="{MONO}" font-size="13" fill="#5d6675">MNNIT Allahabad · India</text>
+  <line x1="{div_x}" y1="66" x2="{div_x}" y2="{H - 46}" stroke="#ffffff" stroke-opacity=".09"/>
+  {"".join(fact_svg)}
 </svg>
 """
 
@@ -270,7 +291,7 @@ def main():
     if "--ttf" in sys.argv:
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
-    write("banner.svg", hero())
+    write("header.svg", hero())
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
             write(f"heading-{slug}-{theme}.svg", heading(title, theme))
