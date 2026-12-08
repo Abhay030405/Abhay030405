@@ -238,7 +238,7 @@ def main():
     if "--ttf" in sys.argv:
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
-    write("hero.svg", hero())
+    write("banner.svg", hero())
     for slug, icon, label in BUTTONS:
         write(f"btn-{slug}.svg", button(icon, label))
 

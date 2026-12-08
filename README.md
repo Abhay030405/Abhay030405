@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="100%" alt="Abhay Agarwal. Software Engineer and AI Engineer. I build agentic AI systems, and the evaluations that prove they work." src="assets/hero.svg" />
+  <img width="100%" alt="Abhay Agarwal. Software Engineer and AI Engineer. I build agentic AI systems, and the evaluations that prove they work." src="assets/banner.svg" />
 </p>
 
 <p align="center">
