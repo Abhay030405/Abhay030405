@@ -173,8 +173,8 @@ def typing_animation(lines, x0, y, size, cycle_per_line=4.6, color=INK, cursor_c
 
 
 def hero():
-    """Professional banner: identity on the left, three key facts on the right."""
-    W, H = 1200, 290
+    """Bright gradient banner: identity on the left, key facts on a frosted panel."""
+    W, H = 1200, 300
     lines = [
         "building agentic systems that hold up in production",
         "multi-agent orchestration · RAG · tool use · MCP",
@@ -185,39 +185,49 @@ def hero():
         ("FOCUS", "Agentic AI · RAG · LLM Evaluation"),
         ("EDUCATION", "B.Tech · MNNIT Allahabad"),
     ]
-    div_x, fx = 790, 830
+    px, py, pw, ph = 788, 52, 360, 196
     fact_svg = []
     for i, (label, value) in enumerate(facts):
-        y = 92 + i * 64
+        y = py + 46 + i * 56
         fact_svg.append(
-            f'<text x="{fx}" y="{y}" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="2" fill="#6b7488">{label}</text>'
-            f'<text x="{fx}" y="{y + 25}" font-family="{SANS}" font-weight="500" font-size="17" fill="#dbe2ee">{escape(value)}</text>')
+            f'<text x="{px + 28}" y="{y}" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="2" fill="#ffffff" fill-opacity=".72">{label}</text>'
+            f'<text x="{px + 28}" y="{y + 24}" font-family="{SANS}" font-weight="600" font-size="17" fill="#ffffff">{escape(value)}</text>')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Abhay Agarwal, Software Engineer and AI Engineer. Experience: Software Engineer Intern at EmployLabs. Focus: Agentic AI, RAG, LLM evaluation. Education: B.Tech, MNNIT Allahabad.">
   <title>Abhay Agarwal · Software Engineer · AI Engineer</title>
-  <style>{font_css("inter-400", "inter-500", "inter-700", "mono-400", "mono-500")}</style>
+  <style>{font_css("inter-400", "inter-600", "inter-700", "mono-400", "mono-500")}</style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0f1729"/></linearGradient>
-    <radialGradient id="glow" cx="1" cy="0" r="1"><stop offset="0" stop-color="#5b6cff" stop-opacity=".22"/><stop offset=".6" stop-color="#5b6cff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity="0"/><stop offset=".5" stop-color="{ACCENT}" stop-opacity=".75"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
-    <linearGradient id="name" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6deff"/></linearGradient>
-    <clipPath id="c"><rect width="{W}" height="{H}" rx="16"/></clipPath>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#3730a3"/><stop offset=".45" stop-color="#6d28d9"/><stop offset=".8" stop-color="#c026d3"/><stop offset="1" stop-color="#e11d48"/>
+    </linearGradient>
+    <radialGradient id="cyan" cx=".08" cy="1.05" r=".55"><stop offset="0" stop-color="#22d3ee" stop-opacity=".85"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <radialGradient id="amber" cx=".98" cy="-.1" r=".5"><stop offset="0" stop-color="#fb923c" stop-opacity=".8"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" cx=".45" cy=".1" r=".45"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#0b1020" stop-opacity=".35"/><stop offset=".6" stop-color="#0b1020" stop-opacity="0"/></linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/>
+    </filter>
+    <clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="{W}" height="{H}" fill="url(#bg)"/>
-    <rect width="{W}" height="{H}" fill="url(#glow)"/>
-    <rect x="0" y="{H - 2}" width="{W}" height="2" fill="url(#edge)"/>
+    <rect width="{W}" height="{H}" fill="url(#base)"/>
+    <rect width="{W}" height="{H}" fill="url(#blue)"/>
+    <rect width="{W}" height="{H}" fill="url(#cyan)"/>
+    <rect width="{W}" height="{H}" fill="url(#amber)"/>
+    <rect width="{W}" height="{H}" fill="url(#shade)"/>
+    <rect width="{W}" height="{H}" filter="url(#grain)" opacity=".07"/>
   </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
 
-  <rect x="64" y="72" width="20" height="2" rx="1" fill="{ACCENT}"/>
-  <text x="96" y="78" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2.5" fill="{ACCENT}">SOFTWARE ENGINEER  ·  AI ENGINEER</text>
-  <text x="60" y="148" font-family="{SANS}" font-weight="700" font-size="60" letter-spacing="-1.4" fill="url(#name)">Abhay Agarwal</text>
-  <text x="64" y="190" font-family="{SANS}" font-size="19" fill="{MUTED}">I build agentic AI systems, and the evaluations that prove they work.</text>
-  <rect x="64" y="214" width="660" height="40" rx="10" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".07"/>
-  <text x="82" y="239" font-family="{MONO}" font-size="15" fill="{ACCENT}">›</text>
-  {typing_animation(lines, 100, 239, 15, color="#c9d1d9")}
+  <rect x="64" y="70" width="20" height="2" rx="1" fill="#ffffff"/>
+  <text x="96" y="76" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2.5" fill="#ffffff" fill-opacity=".9">SOFTWARE ENGINEER  ·  AI ENGINEER</text>
+  <text x="60" y="148" font-family="{SANS}" font-weight="700" font-size="62" letter-spacing="-1.5" fill="#ffffff">Abhay Agarwal</text>
+  <text x="64" y="191" font-family="{SANS}" font-size="19" fill="#ffffff" fill-opacity=".86">I build agentic AI systems, and the evaluations that prove they work.</text>
+  <rect x="64" y="214" width="660" height="42" rx="11" fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".28"/>
+  <text x="82" y="240" font-family="{MONO}" font-size="15" fill="#ffffff" fill-opacity=".8">›</text>
+  {typing_animation(lines, 100, 240, 15, color="#ffffff", cursor_color="#ffffff")}
 
-  <line x1="{div_x}" y1="66" x2="{div_x}" y2="{H - 46}" stroke="#ffffff" stroke-opacity=".09"/>
+  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="16" fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".3"/>
   {"".join(fact_svg)}
 </svg>
 """
@@ -291,7 +301,7 @@ def main():
     if "--ttf" in sys.argv:
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
-    write("header.svg", hero())
+    write("cover.svg", hero())
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
             write(f"heading-{slug}-{theme}.svg", heading(title, theme))
