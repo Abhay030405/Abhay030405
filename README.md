@@ -38,7 +38,7 @@ Hands-free voice and gesture control of Windows for people who cannot use a keyb
 - **70+ permission-gated tools**, local secret masking and outbound logging. Wake word, speech and gestures run on-device.
 - **145 unit tests** plus chaos tests for exactly-once actions; idles at about **0.4% of one CPU core**.
 
-<img height="28" alt="TypeScript, Electron, Node.js" src="https://skillicons.dev/icons?i=ts,electron,nodejs" />&nbsp; <sub>Claude API · MediaPipe · Gemma 3</sub>
+<img alt="TypeScript, Electron, Node.js, Claude API, MediaPipe, Gemma 3" src="assets/stack-orbi.svg" />
 
 ### [Moon](https://github.com/Abhay030405/moon-vscode-extension)
 A VS Code coding agent that edits across files and applies changes only after your review.
@@ -47,7 +47,7 @@ A VS Code coding agent that edits across files and applies changes only after yo
 - Editor abilities exposed as **MCP tools** on TrueForge, with a tree-sitter project map, a scout subagent and **Claude → DeepSeek failover** in 0.08–0.46 s.
 - **14/14 prompt-injection attacks blocked**, 10/10 held-out retrieval requests and **154 unit tests**.
 
-<img height="28" alt="TypeScript, VS Code, Node.js" src="https://skillicons.dev/icons?i=ts,vscode,nodejs" />&nbsp; <sub>MCP · tree-sitter · Claude · DeepSeek</sub>
+<img alt="TypeScript, VS Code, Node.js, MCP, tree-sitter, Claude API, DeepSeek" src="assets/stack-moon.svg" />
 
 ### [TalNex](https://github.com/Abhay030405/Talnex-HACKIIITD) &nbsp;<sub>HackIIITD · Top 4 of 7,000+</sub>
 Verifies project claims by clicking through the live app and capturing proof.
@@ -56,43 +56,34 @@ Verifies project claims by clicking through the live app and capturing proof.
 - **Second-model verification**, prompt-injection defenses and per-request cost logging across OpenRouter and Azure AI Foundry.
 - Evaluated on **six planted test apps** with known answers, with a 2-of-3 repeat-run agreement gate.
 
-<img height="28" alt="Python, Go, Next.js, PostgreSQL, Docker" src="https://skillicons.dev/icons?i=python,go,nextjs,postgres,docker" />&nbsp; <sub>TinyFish · OpenRouter · Azure AI Foundry</sub>
+<img alt="Python, Go, Next.js, PostgreSQL, Docker, OpenRouter, Azure AI Foundry, TinyFish" src="assets/stack-talnex.svg" />
 
 ## Technical Skills
 
 <table>
   <tr>
-    <td width="150"><b>Languages</b></td>
-    <td><img height="36" alt="Python, TypeScript, JavaScript, Java" src="https://skillicons.dev/icons?i=python,ts,js,java" /></td>
+    <td width="140"><b>Languages</b></td>
+    <td><img alt="Python, TypeScript, JavaScript, Java" src="assets/stack-languages.svg" /></td>
   </tr>
   <tr>
-    <td><b>Backend</b></td>
-    <td><img height="36" alt="FastAPI, Node.js, Electron" src="https://skillicons.dev/icons?i=fastapi,nodejs,electron" /></td>
+    <td width="140"><b>Backend</b></td>
+    <td><img alt="FastAPI, Node.js, Electron" src="assets/stack-backend.svg" /></td>
   </tr>
   <tr>
-    <td><b>AI / ML</b></td>
-    <td>
-      <img height="36" alt="PyTorch, scikit-learn" src="https://skillicons.dev/icons?i=pytorch,sklearn" /><br />
-      <sub>LangGraph · LangChain · MCP · RAG · Claude API · OpenRouter · Ollama · LangSmith · RAGAS</sub>
-    </td>
+    <td width="140"><b>AI / ML</b></td>
+    <td><img alt="PyTorch, scikit-learn, LangChain, LangGraph, Claude API, MCP, OpenRouter, Ollama, RAG, LangSmith, RAGAS" src="assets/stack-ai.svg" /></td>
   </tr>
   <tr>
-    <td><b>Databases</b></td>
-    <td>
-      <img height="36" alt="PostgreSQL, MongoDB, MySQL, SQLite" src="https://skillicons.dev/icons?i=postgres,mongodb,mysql,sqlite" /><br />
-      <sub>Qdrant (vector) · Neo4j (graph)</sub>
-    </td>
+    <td width="140"><b>Databases</b></td>
+    <td><img alt="PostgreSQL, MongoDB, MySQL, SQLite, Qdrant, Neo4j" src="assets/stack-databases.svg" /></td>
   </tr>
   <tr>
-    <td><b>Cloud & DevOps</b></td>
-    <td>
-      <img height="36" alt="Docker, Azure" src="https://skillicons.dev/icons?i=docker,azure" /><br />
-      <sub>Azure AI Foundry · cloud-hosted LLM deployments</sub>
-    </td>
+    <td width="140"><b>Cloud & DevOps</b></td>
+    <td><img alt="Docker, Azure AI Foundry" src="assets/stack-cloud.svg" /></td>
   </tr>
   <tr>
-    <td><b>Tools</b></td>
-    <td><img height="36" alt="Git, GitHub, VS Code" src="https://skillicons.dev/icons?i=git,github,vscode" /></td>
+    <td width="140"><b>Tools</b></td>
+    <td><img alt="Git, GitHub, VS Code" src="assets/stack-tools.svg" /></td>
   </tr>
 </table>
 
