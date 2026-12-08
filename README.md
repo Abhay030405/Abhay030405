@@ -1,17 +1,17 @@
 <p align="center">
-  <img width="100%" alt="Abhay Agarwal. Software Engineer and AI Engineer. I build agentic AI systems, and the evaluations that prove they work." src="assets/cover.svg" />
+  <img width="100%" alt="Abhay Agarwal. Software Engineer and AI Engineer. I build agentic AI systems, and the evaluations that prove they work." src="assets/intro.svg" />
 </p>
 
 <p align="center">
-  <a href="https://abhay.si"><img height="38" alt="Portfolio: abhay.si" src="assets/btn-portfolio.svg" /></a>&nbsp;
-  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="38" alt="LinkedIn" src="assets/btn-linkedin.svg" /></a>&nbsp;
-  <a href="https://github.com/Abhay030405"><img height="38" alt="GitHub" src="assets/btn-github.svg" /></a>&nbsp;
-  <a href="mailto:itsabhay@abhay.si"><img height="38" alt="Email: itsabhay@abhay.si" src="assets/btn-email.svg" /></a>
+  <a href="https://abhay.si"><img height="38" alt="Portfolio: abhay.si" src="assets/button-portfolio.svg" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="38" alt="LinkedIn" src="assets/button-linkedin.svg" /></a>&nbsp;
+  <a href="https://github.com/Abhay030405"><img height="38" alt="GitHub" src="assets/button-github.svg" /></a>&nbsp;
+  <a href="mailto:itsabhay@abhay.si"><img height="38" alt="Email: itsabhay@abhay.si" src="assets/button-email.svg" /></a>
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-about-dark.svg" />
-  <img width="100%" alt="About" src="assets/heading-about-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-about-dark.svg" />
+  <img width="100%" alt="About" src="assets/section-about-light.svg" />
 </picture>
 
 I'm a B.Tech student at **MNNIT Allahabad** (Electrical Engineering, 2024 – present), working across **software engineering and AI**. I build agentic systems: LLMs that plan, call tools, retrieve context and act, with the engineering around them that makes them reliable, such as model routing, failover, permission gates and tests.
@@ -21,8 +21,8 @@ I care most about **measurement**. When I build a model-driven system, I also bu
 **Focus:** Agentic AI · LLMs · RAG · Multi-agent systems · LLM evaluation
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-experience-dark.svg" />
-  <img width="100%" alt="Experience" src="assets/heading-experience-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-experience-dark.svg" />
+  <img width="100%" alt="Experience" src="assets/section-experience-light.svg" />
 </picture>
 
 **Software Engineer Intern, Backend + AI Systems** · [EmployLabs](https://employlabs.ai/)<br />
@@ -36,8 +36,8 @@ I care most about **measurement**. When I build a model-driven system, I also bu
 <sub>Python · Anthropic API · Multi-agent systems · Qdrant · RAG · LLM evaluation</sub>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-projects-dark.svg" />
-  <img width="100%" alt="Featured Projects" src="assets/heading-projects-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-projects-dark.svg" />
+  <img width="100%" alt="Featured Projects" src="assets/section-projects-light.svg" />
 </picture>
 
 ### [Orbi](https://github.com/Abhay030405/Orbi-voice-agent-inside-your-PC)
@@ -68,8 +68,8 @@ Verifies project claims by clicking through the live app and capturing proof.
 <img alt="Python, Go, Next.js, PostgreSQL, Docker, OpenRouter, Azure AI Foundry, TinyFish" src="assets/stack-talnex.svg" />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-skills-dark.svg" />
-  <img width="100%" alt="Technical Skills" src="assets/heading-skills-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-skills-dark.svg" />
+  <img width="100%" alt="Technical Skills" src="assets/section-skills-light.svg" />
 </picture>
 
 <table>
@@ -100,8 +100,8 @@ Verifies project claims by clicking through the live app and capturing proof.
 </table>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-achievements-dark.svg" />
-  <img width="100%" alt="Achievements" src="assets/heading-achievements-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-achievements-dark.svg" />
+  <img width="100%" alt="Achievements" src="assets/section-achievements-light.svg" />
 </picture>
 
 | Result | Event | Organiser |
@@ -114,8 +114,8 @@ Verifies project claims by clicking through the live app and capturing proof.
 | **Pupil** · peak rating 1398 | [Codeforces](https://codeforces.com/profile/absolutabhay) | Competitive programming |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-analytics-dark.svg" />
-  <img width="100%" alt="GitHub Analytics" src="assets/heading-analytics-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-analytics-dark.svg" />
+  <img width="100%" alt="GitHub Analytics" src="assets/section-analytics-light.svg" />
 </picture>
 
 <p align="center">
@@ -148,15 +148,15 @@ Verifies project claims by clicking through the live app and capturing proof.
 -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-contact-dark.svg" />
-  <img width="100%" alt="Contact" src="assets/heading-contact-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/section-contact-dark.svg" />
+  <img width="100%" alt="Contact" src="assets/section-contact-light.svg" />
 </picture>
 
 Open to conversations about agentic AI, LLM evaluation and backend systems, and to internship and engineering roles.
 
 <p align="center">
-  <a href="https://abhay.si"><img height="38" alt="Portfolio: abhay.si" src="assets/btn-portfolio.svg" /></a>&nbsp;
-  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="38" alt="LinkedIn" src="assets/btn-linkedin.svg" /></a>&nbsp;
-  <a href="https://github.com/Abhay030405"><img height="38" alt="GitHub" src="assets/btn-github.svg" /></a>&nbsp;
-  <a href="mailto:itsabhay@abhay.si"><img height="38" alt="Email: itsabhay@abhay.si" src="assets/btn-email.svg" /></a>
+  <a href="https://abhay.si"><img height="38" alt="Portfolio: abhay.si" src="assets/button-portfolio.svg" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="38" alt="LinkedIn" src="assets/button-linkedin.svg" /></a>&nbsp;
+  <a href="https://github.com/Abhay030405"><img height="38" alt="GitHub" src="assets/button-github.svg" /></a>&nbsp;
+  <a href="mailto:itsabhay@abhay.si"><img height="38" alt="Email: itsabhay@abhay.si" src="assets/button-email.svg" /></a>
 </p>

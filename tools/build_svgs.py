@@ -115,7 +115,9 @@ def write(name, svg):
 
 
 # --------------------------------------------------------------------------- palette
-ACCENT = "#8aa4ff"
+ACCENT = "#c8916a"   # muted copper
+COPPER = ACCENT
+CREAM = "#f3ece3"
 INK = "#e6edf3"
 MUTED = "#9198a1"
 
@@ -173,7 +175,7 @@ def typing_animation(lines, x0, y, size, cycle_per_line=4.6, color=INK, cursor_c
 
 
 def hero():
-    """Bright gradient banner: identity on the left, key facts on a frosted panel."""
+    """Muted, warm banner: espresso/charcoal ground, copper accent, cream type."""
     W, H = 1200, 300
     lines = [
         "building agentic systems that hold up in production",
@@ -185,49 +187,43 @@ def hero():
         ("FOCUS", "Agentic AI · RAG · LLM Evaluation"),
         ("EDUCATION", "B.Tech · MNNIT Allahabad"),
     ]
-    px, py, pw, ph = 788, 52, 360, 196
+    px, py, pw, ph = 790, 54, 356, 192
     fact_svg = []
     for i, (label, value) in enumerate(facts):
-        y = py + 46 + i * 56
+        y = py + 46 + i * 55
         fact_svg.append(
-            f'<text x="{px + 28}" y="{y}" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="2" fill="#ffffff" fill-opacity=".72">{label}</text>'
-            f'<text x="{px + 28}" y="{y + 24}" font-family="{SANS}" font-weight="600" font-size="17" fill="#ffffff">{escape(value)}</text>')
+            f'<text x="{px + 30}" y="{y}" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="2" fill="{COPPER}">{label}</text>'
+            f'<text x="{px + 30}" y="{y + 24}" font-family="{SANS}" font-weight="600" font-size="17" fill="{CREAM}">{escape(value)}</text>')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Abhay Agarwal, Software Engineer and AI Engineer. Experience: Software Engineer Intern at EmployLabs. Focus: Agentic AI, RAG, LLM evaluation. Education: B.Tech, MNNIT Allahabad.">
   <title>Abhay Agarwal · Software Engineer · AI Engineer</title>
   <style>{font_css("inter-400", "inter-600", "inter-700", "mono-400", "mono-500")}</style>
   <defs>
-    <linearGradient id="base" x1="0" y1="0" x2="1" y2=".35">
-      <stop offset="0" stop-color="#3730a3"/><stop offset=".45" stop-color="#6d28d9"/><stop offset=".8" stop-color="#c026d3"/><stop offset="1" stop-color="#e11d48"/>
-    </linearGradient>
-    <radialGradient id="cyan" cx=".08" cy="1.05" r=".55"><stop offset="0" stop-color="#22d3ee" stop-opacity=".85"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-    <radialGradient id="amber" cx=".98" cy="-.1" r=".5"><stop offset="0" stop-color="#fb923c" stop-opacity=".8"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
-    <radialGradient id="blue" cx=".45" cy=".1" r=".45"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#0b1020" stop-opacity=".35"/><stop offset=".6" stop-color="#0b1020" stop-opacity="0"/></linearGradient>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/>
-    </filter>
-    <clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14110e"/><stop offset=".55" stop-color="#1c1713"/><stop offset="1" stop-color="#241c16"/></linearGradient>
+    <radialGradient id="warm" cx=".92" cy=".05" r=".6"><stop offset="0" stop-color="{COPPER}" stop-opacity=".22"/><stop offset="1" stop-color="{COPPER}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cool" cx=".05" cy="1" r=".5"><stop offset="0" stop-color="#5f7468" stop-opacity=".18"/><stop offset="1" stop-color="#5f7468" stop-opacity="0"/></radialGradient>
+    <pattern id="lines" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity=".025"/></pattern>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{COPPER}" stop-opacity="0"/><stop offset=".5" stop-color="{COPPER}" stop-opacity=".8"/><stop offset="1" stop-color="{COPPER}" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect width="{W}" height="{H}" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
     <rect width="{W}" height="{H}" fill="url(#base)"/>
-    <rect width="{W}" height="{H}" fill="url(#blue)"/>
-    <rect width="{W}" height="{H}" fill="url(#cyan)"/>
-    <rect width="{W}" height="{H}" fill="url(#amber)"/>
-    <rect width="{W}" height="{H}" fill="url(#shade)"/>
-    <rect width="{W}" height="{H}" filter="url(#grain)" opacity=".07"/>
+    <rect width="{W}" height="{H}" fill="url(#lines)"/>
+    <rect width="{W}" height="{H}" fill="url(#warm)"/>
+    <rect width="{W}" height="{H}" fill="url(#cool)"/>
+    <rect x="0" y="{H - 2}" width="{W}" height="2" fill="url(#edge)"/>
   </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
 
-  <rect x="64" y="70" width="20" height="2" rx="1" fill="#ffffff"/>
-  <text x="96" y="76" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2.5" fill="#ffffff" fill-opacity=".9">SOFTWARE ENGINEER  ·  AI ENGINEER</text>
-  <text x="60" y="148" font-family="{SANS}" font-weight="700" font-size="62" letter-spacing="-1.5" fill="#ffffff">Abhay Agarwal</text>
-  <text x="64" y="191" font-family="{SANS}" font-size="19" fill="#ffffff" fill-opacity=".86">I build agentic AI systems, and the evaluations that prove they work.</text>
-  <rect x="64" y="214" width="660" height="42" rx="11" fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".28"/>
-  <text x="82" y="240" font-family="{MONO}" font-size="15" fill="#ffffff" fill-opacity=".8">›</text>
-  {typing_animation(lines, 100, 240, 15, color="#ffffff", cursor_color="#ffffff")}
+  <rect x="64" y="70" width="20" height="2" rx="1" fill="{COPPER}"/>
+  <text x="96" y="76" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2.5" fill="{COPPER}">SOFTWARE ENGINEER  ·  AI ENGINEER</text>
+  <text x="60" y="148" font-family="{SANS}" font-weight="700" font-size="62" letter-spacing="-1.5" fill="{CREAM}">Abhay Agarwal</text>
+  <text x="64" y="191" font-family="{SANS}" font-size="19" fill="#b3a797">I build agentic AI systems, and the evaluations that prove they work.</text>
+  <rect x="64" y="214" width="660" height="42" rx="10" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="82" y="240" font-family="{MONO}" font-size="15" fill="{COPPER}">›</text>
+  {typing_animation(lines, 100, 240, 15, color="#e9e1d6", cursor_color=COPPER)}
 
-  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="16" fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".3"/>
+  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".08"/>
+  <rect x="{px}" y="{py + 22}" width="3" height="{ph - 44}" rx="1.5" fill="{COPPER}"/>
   {"".join(fact_svg)}
 </svg>
 """
@@ -256,7 +252,7 @@ def button(icon, label):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}">
   <title>{escape(label)}</title>
   <style>{font_css("inter-500")}</style>
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141c42"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16120f"/><stop offset="1" stop-color="#231b15"/></linearGradient></defs>
   <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="{(H - 1) / 2}" fill="url(#g)" stroke="{ACCENT}" stroke-opacity=".35"/>
   <g transform="translate(18 {(H - 18) / 2}) scale(.75)">{ICONS[icon].format(c=ACCENT)}</g>
   <text x="46" y="{H / 2 + 5.3}" font-family="{SANS}" font-weight="500" font-size="{size}" fill="{INK}">{escape(label)}</text>
@@ -276,7 +272,7 @@ HEADINGS = [
 ]
 HEADING_THEMES = {
     "dark": {"title": "#f0f6fc", "bar": ACCENT, "line": "#30363d"},
-    "light": {"title": "#1f2328", "bar": "#3b5bdb", "line": "#d0d7de"},
+    "light": {"title": "#1f2328", "bar": "#9a5b32", "line": "#d0d7de"},
 }
 
 
@@ -301,12 +297,12 @@ def main():
     if "--ttf" in sys.argv:
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
-    write("cover.svg", hero())
+    write("intro.svg", hero())
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
-            write(f"heading-{slug}-{theme}.svg", heading(title, theme))
+            write(f"section-{slug}-{theme}.svg", heading(title, theme))
     for slug, icon, label in BUTTONS:
-        write(f"btn-{slug}.svg", button(icon, label))
+        write(f"button-{slug}.svg", button(icon, label))
 
 
 if __name__ == "__main__":
