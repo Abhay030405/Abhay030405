@@ -1,29 +1,19 @@
-name: Profile assets
+name: Contribution snake
 
-# Generates the stats cards and the contribution snake inside GitHub Actions and
-# commits them to assets/, so the README never depends on a shared public
-# stats server being up.
+# Generates the contribution snake (dark + light) into assets/.
+# After the first successful run, uncomment the snake block in README.md.
 
 on:
   schedule:
     - cron: "17 2 * * *" # daily
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/profile-assets.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-assets-${{ github.ref }}
+  group: contribution-snake
   cancel-in-progress: true
-
-env:
-  STATS_COMMON: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&card_width=440&border_radius=10&custom_title=GitHub%20Activity
-  LANGS_COMMON: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide=jupyter%20notebook,html,css,mdx,plpgsql&card_width=440&border_radius=10&custom_title=Most%20Used%20Languages
-  DARK: bg_color=0d1117&title_color=8aa4ff&text_color=c9d1d9&icon_color=8aa4ff&ring_color=8aa4ff&border_color=30363d
-  LIGHT: bg_color=ffffff&title_color=3b5bdb&text_color=1f2328&icon_color=3b5bdb&ring_color=3b5bdb&border_color=d0d7de
 
 jobs:
   build:
@@ -31,51 +21,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Stats card (dark)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: ${{ env.STATS_COMMON }}&${{ env.DARK }}
-          path: assets/stats-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Stats card (light)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: ${{ env.STATS_COMMON }}&${{ env.LIGHT }}
-          path: assets/stats-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Top languages (dark)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: ${{ env.LANGS_COMMON }}&${{ env.DARK }}
-          path: assets/langs-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Top languages (light)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: ${{ env.LANGS_COMMON }}&${{ env.LIGHT }}
-          path: assets/langs-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Contribution snake
-        uses: Platane/snk/svg-only@v3
+      - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             assets/snake-dark.svg?color_snake=#8aa4ff&color_dots=#161b22,#1c2541,#2c3f7a,#4a63b8,#8aa4ff
             assets/snake-light.svg?color_snake=#3b5bdb&color_dots=#ebedf0,#c7d2fe,#93a8f4,#5b73e8,#3b5bdb
 
-      - name: Commit assets
+      - name: Commit snake
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/*.svg
           git diff --cached --quiet && exit 0
-          git commit -m "Update profile assets"
+          git commit -m "Update contribution snake"
           git push
