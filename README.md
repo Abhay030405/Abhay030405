@@ -1,43 +1,37 @@
-<!-- Header -->
 <p align="center">
-  <img width="100%" alt="Abhay Agarwal, Software Engineer and AI Engineer" src="https://capsule-render.vercel.app/api?type=soft&height=210&color=0:0b0f19,50:1c2541,100:0b0f19&text=Abhay%20Agarwal&fontColor=e6edf3&fontSize=56&fontAlignY=42&desc=Software%20Engineer%20%C2%B7%20AI%20Engineer&descSize=18&descAlignY=66&animation=fadeIn" />
+  <a href="https://abhay.si"><img width="100%" alt="Abhay Agarwal. Software Engineer and AI Engineer. I build agentic AI systems, and the evaluations that prove they work." src="assets/hero.svg" /></a>
 </p>
 
 <p align="center">
-  <b>I build agentic AI systems, and the evaluations that prove they work.</b>
-</p>
-
-<p align="center">
-  <a href="https://github.com/DenverCoder1/readme-typing-svg">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3200&pause=1200&color=8AA4FF&center=true&vCenter=true&width=620&height=34&lines=Building%20agentic%20systems%20that%20hold%20up%20in%20production;Multi-agent%20orchestration%20%C2%B7%20RAG%20%C2%B7%20tool%20use%20%C2%B7%20MCP;Evaluating%20LLMs%20against%20ground%20truth%2C%20not%20vibes;Voice%20agents%2C%20coding%20agents%2C%20and%20what%20sits%20beneath%20them" />
-      <img alt="Building agentic systems that hold up in production" src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3200&pause=1200&color=3B5BDB&center=true&vCenter=true&width=620&height=34&lines=Building%20agentic%20systems%20that%20hold%20up%20in%20production;Multi-agent%20orchestration%20%C2%B7%20RAG%20%C2%B7%20tool%20use%20%C2%B7%20MCP;Evaluating%20LLMs%20against%20ground%20truth%2C%20not%20vibes;Voice%20agents%2C%20coding%20agents%2C%20and%20what%20sits%20beneath%20them" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://abhay.si"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-abhay.si-0d1117?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhNGZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cGF0aCBkPSJNMiAxMmgyMCIvPjxwYXRoIGQ9Ik0xMiAyYTE1LjMgMTUuMyAwIDAgMSA0IDEwIDE1LjMgMTUuMyAwIDAgMS00IDEwIDE1LjMgMTUuMyAwIDAgMS00LTEwIDE1LjMgMTUuMyAwIDAgMSA0LTEweiIvPjwvc3ZnPg%3D%3D&labelColor=0d1117&color=1c2541" /></a>
-  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-abhay--agarwal--mnnit-0d1117?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iIzhhYTRmZiIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B&labelColor=0d1117&color=1c2541" /></a>
-  <a href="https://github.com/Abhay030405"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Abhay030405-0d1117?style=flat-square&logo=github&logoColor=8aa4ff&labelColor=0d1117&color=1c2541" /></a>
-  <a href="mailto:itsabhay@abhay.si"><img alt="Email" src="https://img.shields.io/badge/Email-itsabhay%40abhay.si-0d1117?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhNGZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI%2BPHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxwYXRoIGQ9Im0yIDcgMTAgNiAxMC02Ii8%2BPC9zdmc%2B&labelColor=0d1117&color=1c2541" /></a>
+  <a href="https://abhay.si"><img height="40" alt="Portfolio: abhay.si" src="assets/btn-portfolio.svg" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="40" alt="LinkedIn" src="assets/btn-linkedin.svg" /></a>&nbsp;
+  <a href="https://github.com/Abhay030405"><img height="40" alt="GitHub" src="assets/btn-github.svg" /></a>&nbsp;
+  <a href="mailto:itsabhay@abhay.si"><img height="40" alt="Email: itsabhay@abhay.si" src="assets/btn-email.svg" /></a>
 </p>
 
 <br />
 
-### 01 &nbsp;·&nbsp; About
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-about-dark.svg" />
+  <img width="100%" alt="01 · About" src="assets/h-about-light.svg" />
+</picture>
 
-I'm an engineering undergraduate at **MNNIT Allahabad** (B.Tech, Electrical Engineering, 2024 – present), and I work across **software engineering and artificial intelligence**. Most of what I build is agentic: LLMs that plan, call tools, retrieve context and act, wrapped in enough engineering (routing, failover, permissions, tests) to be trusted.
+<img align="right" width="44%" alt="about.yaml: Abhay Agarwal, Software Engineer and AI Engineer, MNNIT Allahabad, focused on agentic AI, LLMs, RAG and LLM evaluation" src="assets/about.svg" />
 
-What I care about most is **measurement**. If I build a model-driven system, I also build the harness that tells me whether it actually works, using planted ground truth, repeat-run consistency and adversarial checks.
+I'm an engineering undergraduate at **MNNIT Allahabad** (B.Tech, Electrical Engineering, 2024 – present), working across **software engineering and artificial intelligence**.
 
-- **Focus:** Agentic AI · LLMs · RAG · multi-agent systems · LLM evaluation
-- **Building:** on-device voice and gesture assistants, and coding agents that edit only after review
-- **Interested in:** production AI systems, intelligent developer tools, retrieval and memory
+Most of what I build is *agentic*: LLMs that plan, call tools, retrieve context and act, wrapped in the engineering that makes them trustworthy, such as model routing, failover, permission gates and tests.
+
+What I care about most is **measurement**. When I build a model-driven system, I also build the harness that proves whether it works, using planted ground truth, repeat-run consistency and adversarial checks.
+
+<br clear="right" />
 
 <br />
 
-### 02 &nbsp;·&nbsp; Experience
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-experience-dark.svg" />
+  <img width="100%" alt="02 · Experience" src="assets/h-experience-light.svg" />
+</picture>
 
 <table>
   <tr>
@@ -61,7 +55,10 @@ What I care about most is **measurement**. If I build a model-driven system, I a
 
 <br />
 
-### 03 &nbsp;·&nbsp; Featured Projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg" />
+  <img width="100%" alt="03 · Featured Projects" src="assets/h-projects-light.svg" />
+</picture>
 
 <table>
   <tr>
@@ -113,7 +110,10 @@ What I care about most is **measurement**. If I build a model-driven system, I a
 
 <br />
 
-### 04 &nbsp;·&nbsp; Technical Skills
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-skills-dark.svg" />
+  <img width="100%" alt="04 · Technical Skills" src="assets/h-skills-light.svg" />
+</picture>
 
 <table>
   <tr>
@@ -153,7 +153,10 @@ What I care about most is **measurement**. If I build a model-driven system, I a
 
 <br />
 
-### 05 &nbsp;·&nbsp; Achievements
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-achievements-dark.svg" />
+  <img width="100%" alt="05 · Achievements" src="assets/h-achievements-light.svg" />
+</picture>
 
 | Result | Event | Organiser |
 | :-- | :-- | :-- |
@@ -166,7 +169,10 @@ What I care about most is **measurement**. If I build a model-driven system, I a
 
 <br />
 
-### 06 &nbsp;·&nbsp; GitHub Analytics
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-analytics-dark.svg" />
+  <img width="100%" alt="06 · GitHub Analytics" src="assets/h-analytics-light.svg" />
+</picture>
 
 <p align="center">
   <picture>
@@ -199,16 +205,22 @@ What I care about most is **measurement**. If I build a model-driven system, I a
 
 <br />
 
-### 07 &nbsp;·&nbsp; Contact
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-contact-dark.svg" />
+  <img width="100%" alt="07 · Contact" src="assets/h-contact-light.svg" />
+</picture>
 
-Open to conversations about agentic AI, LLM evaluation and backend systems, and to internship and engineering roles.
-
-<p>
-  <b>Email</b> &nbsp;<a href="mailto:itsabhay@abhay.si">itsabhay@abhay.si</a> &nbsp;·&nbsp;
-  <b>Portfolio</b> &nbsp;<a href="https://abhay.si">abhay.si</a> &nbsp;·&nbsp;
-  <b>LinkedIn</b> &nbsp;<a href="https://www.linkedin.com/in/abhay-agarwal-mnnit">abhay-agarwal-mnnit</a>
-</p>
+<p align="center">Open to conversations about agentic AI, LLM evaluation and backend systems, and to internship and engineering roles.</p>
 
 <p align="center">
-  <img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=soft&height=90&color=0:0b0f19,50:1c2541,100:0b0f19&section=footer&reversal=true" />
+  <a href="https://abhay.si"><img height="40" alt="Portfolio: abhay.si" src="assets/btn-portfolio.svg" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="40" alt="LinkedIn" src="assets/btn-linkedin.svg" /></a>&nbsp;
+  <a href="https://github.com/Abhay030405"><img height="40" alt="GitHub" src="assets/btn-github.svg" /></a>&nbsp;
+  <a href="mailto:itsabhay@abhay.si"><img height="40" alt="Email: itsabhay@abhay.si" src="assets/btn-email.svg" /></a>
+</p>
+
+<br />
+
+<p align="center">
+  <img width="100%" alt="Thanks for stopping by. itsabhay@abhay.si · abhay.si · github.com/Abhay030405" src="assets/footer.svg" />
 </p>
