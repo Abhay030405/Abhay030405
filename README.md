@@ -33,6 +33,12 @@ What I care about most is **measurement**. When I build a model-driven system, I
   <img width="100%" alt="02 · Experience" src="assets/h-experience-light.svg" />
 </picture>
 
+<a href="https://employlabs.ai/"><img width="100%" alt="Software Engineer Intern (Backend + AI Systems) at EmployLabs, Mar 2026 to Jul 2026, remote. 10 async agentic tools, 15 synthetic personas, 97% scoring consistency, scorer leakage caught in 2 of 6 properties." src="assets/experience.svg" /></a>
+
+<details>
+<summary><sub>Read as text</sub></summary>
+<br />
+
 <table>
   <tr>
     <td width="170" valign="top">
@@ -53,12 +59,24 @@ What I care about most is **measurement**. When I build a model-driven system, I
   </tr>
 </table>
 
+</details>
+
 <br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg" />
   <img width="100%" alt="03 · Featured Projects" src="assets/h-projects-light.svg" />
 </picture>
+
+<a href="https://github.com/Abhay030405/Orbi-voice-agent-inside-your-PC"><img width="100%" alt="Orbi: hands-free voice and gesture control of Windows. Claude Haiku/Sonnet router with offline fine-tuned Gemma 3 fallback, 70+ permission-gated tools, 145 unit tests, about 0.4% of one CPU core at idle." src="assets/project-orbi.svg" /></a>
+
+<a href="https://github.com/Abhay030405/moon-vscode-extension"><img width="100%" alt="Moon: a VS Code coding agent that applies multi-file edits only after per-hunk review. MCP tools on TrueForge, Claude to DeepSeek failover under 0.5 s, 14/14 prompt-injection attacks blocked, 154 unit tests." src="assets/project-moon.svg" /></a>
+
+<a href="https://github.com/Abhay030405/Talnex-HACKIIITD"><img width="100%" alt="TalNex, HackIIITD Top 4 of 7,000+: an agent that verifies project claims by driving the live app through TinyFish and capturing screenshot proof. Evaluated on six planted test apps with 2-of-3 repeat-run agreement." src="assets/project-talnex.svg" /></a>
+
+<details>
+<summary><sub>Read as text</sub></summary>
+<br />
 
 <table>
   <tr>
@@ -107,6 +125,8 @@ What I care about most is **measurement**. When I build a model-driven system, I
     </td>
   </tr>
 </table>
+
+</details>
 
 <br />
 

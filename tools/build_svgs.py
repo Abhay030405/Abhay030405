@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "tools" / "fonts"
 OUT = ROOT / "assets"
 
-CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "·—–→❯▌•’“”…"
+CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "·—–→❯▌•’“”…↗✓"
 
 # name -> (source font, axis location)
 FACES = {
@@ -130,14 +130,14 @@ def rise(delay, dy=10, dur=0.9):
             f'dur="{dur}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/>')
 
 
-def card_defs(w, h, uid):
+def card_defs(w, h, uid, tint=ACCENT_2):
     """Shared background: gradient, glow orbs, fading dot grid, hairline border."""
     return f"""
     <linearGradient id="{uid}bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{BG_STOPS[0]}"/><stop offset=".55" stop-color="{BG_STOPS[1]}"/><stop offset="1" stop-color="{BG_STOPS[2]}"/>
     </linearGradient>
     <radialGradient id="{uid}glowA"><stop offset="0" stop-color="#5b6cff" stop-opacity=".45"/><stop offset="1" stop-color="#5b6cff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="{uid}glowB"><stop offset="0" stop-color="{ACCENT_2}" stop-opacity=".16"/><stop offset="1" stop-color="{ACCENT_2}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="{uid}glowB"><stop offset="0" stop-color="{tint}" stop-opacity=".16"/><stop offset="1" stop-color="{tint}" stop-opacity="0"/></radialGradient>
     <pattern id="{uid}dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity=".07"/></pattern>
     <radialGradient id="{uid}fade" cx=".5" cy=".5" r=".65"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <mask id="{uid}gridmask"><rect width="{w}" height="{h}" fill="url(#{uid}fade)"/></mask>
@@ -475,6 +475,320 @@ def footer():
 """
 
 
+# --------------------------------------------------------------------------- rich text helpers
+def _runs(text):
+    """Split '**bold** plain' into [(word, bold, glued)] tokens; glued = no space before it."""
+    out, prev = [], ""
+    for i, part in enumerate(text.split("**")):
+        bold = i % 2 == 1
+        for k, w in enumerate(part.split(" ")):
+            if w:
+                glued = k == 0 and bool(out) and not part.startswith(" ") and not prev.endswith(" ")
+                out.append((w, bold, glued))
+        prev = part
+    return out
+
+
+def wrap_rich(text, size, maxw, regular="inter-400", strong="inter-600"):
+    """Greedy wrap of rich text. Returns list of lines; each line is [(word, bold)]."""
+    space = width(" ", regular, size)
+    lines, cur, cur_w = [], [], 0.0
+    for word, bold, glued in _runs(text):
+        ww = width(word, strong if bold else regular, size)
+        if glued and cur:  # stick to previous token, never break here
+            cur.append((word, bold, True))
+            cur_w += ww
+            continue
+        add = ww + (space if cur else 0)
+        if cur and cur_w + add > maxw:
+            lines.append(cur)
+            cur, cur_w = [(word, bold, False)], ww
+        else:
+            cur.append((word, bold, False))
+            cur_w += add
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def rich_text(lines, x, y, size, lh, fill, strong_fill=INK):
+    out = []
+    for i, line in enumerate(lines):
+        spans = []
+        for j, (word, bold, glued) in enumerate(line):
+            sp = " " if j and not glued else ""
+            if bold:
+                spans.append(f'<tspan font-weight="600" fill="{strong_fill}">{escape(sp + word)}</tspan>')
+            else:
+                spans.append(f'<tspan>{escape(sp + word)}</tspan>')
+        out.append(f'<text x="{x}" y="{y + i * lh:.1f}" font-family="{SANS}" font-size="{size}" fill="{fill}" xml:space="preserve">{"".join(spans)}</text>')
+    return "".join(out)
+
+
+def chips(items, x, y, tint, size=13, gap=10, maxw=None):
+    """Monospace pill tags laid out left to right (wrapping if maxw given). Returns (svg, bottom_y)."""
+    out, cx, cy, h = [], x, y, 30
+    for it in items:
+        w = width(it, "mono-400", size) + 24
+        if maxw and cx + w > x + maxw:
+            cx, cy = x, cy + h + 10
+        out.append(
+            f'<rect x="{cx:.1f}" y="{cy}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{tint}" fill-opacity=".08" stroke="{tint}" stroke-opacity=".35"/>'
+            f'<text x="{cx + 12:.1f}" y="{cy + 19.5}" font-family="{MONO}" font-size="{size}" fill="#dbe3ff">{escape(it)}</text>')
+        cx += w + gap
+    return "".join(out), cy + h
+
+
+def metric_tile(x, y, w, h, value, label, tint, delay):
+    lab = wrap_rich(label, 12, w - 28, "mono-400", "mono-400")
+    lab_svg = "".join(
+        f'<text x="{x + 16}" y="{y + 72 + i * 17}" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(" ".join(t[0] for t in ln))}</text>'
+        for i, ln in enumerate(lab))
+    return f"""<g opacity="0">{rise(delay, 8, .7)}
+      <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#0a0f22" fill-opacity=".75" stroke="{tint}" stroke-opacity=".28"/>
+      <rect x="{x + 16}" y="{y}" width="28" height="2" fill="{tint}"/>
+      <text x="{x + 16}" y="{y + 48}" font-family="{SANS}" font-weight="700" font-size="32" letter-spacing="-.6" fill="{INK}">{escape(value)}</text>
+      {lab_svg}
+    </g>"""
+
+
+# --------------------------------------------------------------------------- experience
+def experience():
+    W, u, tint = 1200, "x", ACCENT_2
+    left_w = 300
+    rx0 = 352           # right column x
+    rw = W - rx0 - 48   # right column width
+    tiles = [("10", "async agentic tools"), ("15", "synthetic personas"),
+             ("97%", "scoring consistency"), ("2 / 6", "leaky properties caught")]
+    bullets = [
+        "Shipped a **multi-agent HR Copilot** backend in Python on the Anthropic API: an intent-parsing orchestrator, async agentic tools and conversation-driven state management with a regex fallback.",
+        "Built the **RAG memory pipeline** for the Zia voice agent, with Qdrant vector search, a multi-stage relationship tracker and a Hinglish language calibrator for per-candidate personalization.",
+        "Designed a **synthetic ground-truth evaluation framework** with controlled personas to validate an autonomous LLM interview scorer across repeated scoring runs.",
+        "Built a three-gate **validation harness** with structural bias tests that isolate cost, communication and competence signals in the scorer.",
+    ]
+    stack = ["Python", "Anthropic API", "Multi-agent", "Qdrant", "RAG", "LLM evaluation"]
+
+    top = 56
+    tgap = 16
+    tw = (rw - tgap * 3) / 4
+    th = 108
+    tiles_svg = "".join(metric_tile(rx0 + i * (tw + tgap), top, round(tw, 1), th, v, l, tint, 0.3 + i * 0.12)
+                        for i, (v, l) in enumerate(tiles))
+
+    by = top + th + 46
+    size, lh = 18, 27
+    b_svg = []
+    for i, b in enumerate(bullets):
+        lines = wrap_rich(b, size, rw - 30)
+        b_svg.append(f"""<g opacity="0">{rise(0.7 + i * 0.12, 6, .7)}
+      <rect x="{rx0}" y="{by - 12}" width="8" height="8" rx="2" transform="rotate(45 {rx0 + 4} {by - 8})" fill="{tint}"/>
+      {rich_text(lines, rx0 + 26, by, size, lh, "#aeb9d4")}</g>""")
+        by += len(lines) * lh + 16
+    chip_svg, bottom = chips(stack, rx0, by + 4, ACCENT)
+    H = bottom + 48
+
+    # left: timeline rail
+    rail_x = 64
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Experience: Software Engineer Intern, Backend and AI Systems, at EmployLabs, March to July 2026">
+  <title>Software Engineer Intern · EmployLabs · Mar 2026 – Jul 2026</title>
+  <style>{font_css("inter-400", "inter-600", "inter-700", "mono-400", "mono-500")}</style>
+  <defs>{card_defs(W, H, u, tint)}
+    <linearGradient id="{u}rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{tint}"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
+    <filter id="{u}glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  {card_body(W, H, u, [(1000, 60, 300, "glowA", -40, 30, 18), (150, H, 280, "glowB", 40, -20, 16)])}
+
+  <line x1="{rail_x}" y1="78" x2="{rail_x}" y2="{H - 40}" stroke="url(#{u}rail)" stroke-width="2"/>
+  <line x1="{rail_x}" y1="78" x2="{rail_x}" y2="{H - 40}" stroke="{tint}" stroke-width="2" stroke-dasharray="2 18" stroke-opacity=".9">
+    <animate attributeName="stroke-dashoffset" values="0;-40" dur="1.6s" repeatCount="indefinite"/>
+  </line>
+  <circle cx="{rail_x}" cy="70" r="14" fill="{tint}" opacity=".35" filter="url(#{u}glow)">
+    <animate attributeName="r" values="10;18;10" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="{rail_x}" cy="70" r="7" fill="{tint}"/>
+  <circle cx="{rail_x}" cy="70" r="3" fill="#06221f"/>
+
+  <g opacity="0">{rise(0.1)}
+    <text x="{rail_x + 30}" y="76" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2" fill="{tint}">MAR 2026 → JUL 2026</text>
+    <text x="{rail_x + 30}" y="124" font-family="{SANS}" font-weight="700" font-size="36" letter-spacing="-.8" fill="{INK}">EmployLabs</text>
+    <text x="{rail_x + 30}" y="158" font-family="{SANS}" font-weight="600" font-size="18" fill="#c9d1d9">Software Engineer Intern</text>
+    <text x="{rail_x + 30}" y="184" font-family="{SANS}" font-size="16" fill="{MUTED}">Backend + AI Systems</text>
+    <g transform="translate({rail_x + 30} 206)">
+      <rect width="86" height="28" rx="14" fill="{ACCENT}" fill-opacity=".1" stroke="{ACCENT}" stroke-opacity=".35"/>
+      <circle cx="16" cy="14" r="3.5" fill="{ACCENT}"/>
+      <text x="27" y="19" font-family="{MONO}" font-size="12.5" fill="#dbe3ff">Remote</text>
+    </g>
+    <text x="{rail_x + 30}" y="264" font-family="{MONO}" font-size="12.5" fill="#5d6a8a">employlabs.ai ↗</text>
+  </g>
+  <line x1="{left_w + 20}" y1="48" x2="{left_w + 20}" y2="{H - 48}" stroke="#ffffff" stroke-opacity=".07"/>
+
+  {tiles_svg}
+  {"".join(b_svg)}
+  <g opacity="0">{rise(1.3, 6, .7)}{chip_svg}</g>
+</svg>
+"""
+
+
+# --------------------------------------------------------------------------- projects
+def motif_orbi(x, y, w, h, tint):
+    """Voice waveform with on-device badge."""
+    n, gap = 34, 4
+    bw = (w - gap * (n - 1)) / n
+    mid = y + h / 2 - 6
+    bars = []
+    import math
+    for i in range(n):
+        env = math.sin(math.pi * (i + .5) / n)
+        hi = 10 + 70 * env * (0.55 + 0.45 * abs(math.sin(i * 1.7)))
+        lo = 6 + 18 * env
+        dur = 0.9 + (i % 5) * 0.17
+        bx = x + i * (bw + gap)
+        bars.append(f"""<rect x="{bx:.1f}" width="{bw:.1f}" rx="{bw / 2:.1f}" fill="url(#ow)">
+        <animate attributeName="height" values="{lo:.0f};{hi:.0f};{lo:.0f}" dur="{dur:.2f}s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="{mid - lo / 2:.0f};{mid - hi / 2:.0f};{mid - lo / 2:.0f}" dur="{dur:.2f}s" repeatCount="indefinite"/></rect>""")
+    return f"""<defs><linearGradient id="ow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{tint}"/><stop offset="1" stop-color="{ACCENT}"/></linearGradient></defs>
+    {"".join(bars)}
+    <g transform="translate({x} {y + h - 22})">
+      <circle cx="6" cy="0" r="4" fill="{tint}"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+      <text x="18" y="4.5" font-family="{MONO}" font-size="12.5" fill="{MUTED}">listening · on-device · nothing leaves the PC</text>
+    </g>"""
+
+
+def motif_moon(x, y, w, h, tint):
+    """Mini diff view: removed / added hunks, accept pill."""
+    rows = [(" ", .62), ("-", .48), ("-", .55), ("+", .7), ("+", .52), (" ", .4)]
+    lh = 19
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#0a0f22" fill-opacity=".8" stroke="#ffffff" stroke-opacity=".08"/>']
+    for i, (sign, frac) in enumerate(rows):
+        ry = y + 16 + i * lh
+        col = {"-": "#f87171", "+": "#4ade80", " ": "#ffffff"}[sign]
+        bg_op = {"-": .1, "+": .1, " ": 0}[sign]
+        out.append(f'<rect x="{x + 1}" y="{ry - 2}" width="{w - 2}" height="{lh - 2}" fill="{col}" fill-opacity="{bg_op}"/>')
+        out.append(f'<text x="{x + 14}" y="{ry + 11}" font-family="{MONO}" font-size="12" fill="{col}" fill-opacity=".85">{sign}</text>')
+        out.append(f'<rect x="{x + 32}" y="{ry + 4}" width="{(w - 150) * frac:.0f}" height="6" rx="3" fill="{col}" fill-opacity="{.55 if sign != " " else .18}"/>')
+    # sweep highlight over the added hunk + accept pill
+    ay = y + 16 + 3 * lh - 2
+    out.append(f"""<rect x="{x + 1}" y="{ay}" width="{w - 2}" height="{lh * 2 - 2}" fill="none" stroke="#4ade80" stroke-opacity=".7" rx="3">
+      <animate attributeName="stroke-opacity" values="0;.8;.8;0" keyTimes="0;.2;.8;1" dur="3s" repeatCount="indefinite"/></rect>
+    <g transform="translate({x + w - 108} {ay + 6})">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.25;.8;1" dur="3s" repeatCount="indefinite"/>
+      <rect width="96" height="26" rx="13" fill="#4ade80" fill-opacity=".14" stroke="#4ade80" stroke-opacity=".6"/>
+      <text x="48" y="17.5" text-anchor="middle" font-family="{MONO}" font-size="12" fill="#bbf7d0">✓ accept</text>
+    </g>""")
+    return "".join(out)
+
+
+def motif_talnex(x, y, w, h, tint):
+    """Browser window with a scan line and checks appearing."""
+    out = [f"""<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#0a0f22" fill-opacity=".8" stroke="#ffffff" stroke-opacity=".08"/>
+    <path d="M{x} {y + 28} H{x + w}" stroke="#ffffff" stroke-opacity=".08"/>
+    <circle cx="{x + 16}" cy="{y + 14}" r="4" fill="#ffffff" fill-opacity=".18"/><circle cx="{x + 30}" cy="{y + 14}" r="4" fill="#ffffff" fill-opacity=".18"/><circle cx="{x + 44}" cy="{y + 14}" r="4" fill="#ffffff" fill-opacity=".18"/>
+    <rect x="{x + 62}" y="{y + 7}" width="{w - 80}" height="14" rx="7" fill="#ffffff" fill-opacity=".06"/>
+    <text x="{x + 72}" y="{y + 18}" font-family="{MONO}" font-size="10" fill="{MUTED}">live-app.example / demo</text>"""]
+    checks = ["login flow works", "upload claim verified", "proof card captured"]
+    for i, c in enumerate(checks):
+        cy = y + 52 + i * 26
+        b = 0.6 + i * 0.7
+        out.append(f"""<g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{b / 4.5:.3f};{(b + .3) / 4.5:.3f};.92;1" dur="4.5s" repeatCount="indefinite"/>
+      <circle cx="{x + 24}" cy="{cy - 4}" r="8" fill="{tint}" fill-opacity=".18" stroke="{tint}" stroke-opacity=".7"/>
+      <path d="M{x + 20} {cy - 4} l3 3 l5 -6" fill="none" stroke="{tint}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="{x + 42}" y="{cy}" font-family="{MONO}" font-size="12.5" fill="#dbe3ff">{c}</text></g>""")
+    out.append(f"""<rect x="{x + 1}" y="{y + 30}" width="{w - 2}" height="2" fill="{tint}" opacity=".7">
+      <animate attributeName="y" values="{y + 30};{y + h - 4};{y + 30}" dur="4.5s" repeatCount="indefinite"/></rect>""")
+    return "".join(out)
+
+
+PROJECTS = [
+    dict(slug="orbi", num="01", name="Orbi", tint="#5eead4", motif=motif_orbi, badge=None,
+         tagline="Hands-free voice and gesture control of Windows for people who cannot use a keyboard or mouse.",
+         points=[
+             "**Claude Haiku/Sonnet router** with tool use and prompt caching, falling back offline to a **fine-tuned Gemma 3 270M**.",
+             "Wake word, speech and hand gestures run **on-device**, so no audio or video leaves the PC.",
+             "Permission-gated tools, local secret masking, outbound logging and **chaos tests** for exactly-once actions.",
+         ],
+         metrics=[("70+", "tools behind permissions"), ("145", "unit tests"), ("0.4%", "of one CPU core at idle")],
+         stack=["TypeScript", "Electron", "Claude API", "MediaPipe", "Gemma 3"]),
+    dict(slug="moon", num="02", name="Moon", tint="#a78bfa", motif=motif_moon, badge=None,
+         tagline="A VS Code coding agent that edits across files and applies changes only after your review.",
+         points=[
+             "Plans multi-file changes in a hidden repo copy and shows **per-hunk diffs** to accept or undo.",
+             "Editor abilities exposed as **MCP tools** on TrueForge, with a tree-sitter project map and a scout subagent.",
+             "Resumable memory and automatic **Claude → DeepSeek failover**; Stop cancels in 30 ms.",
+         ],
+         metrics=[("14/14", "injections blocked"), ("154", "unit tests"), ("<0.5s", "model failover")],
+         stack=["TypeScript", "VS Code API", "MCP", "tree-sitter", "Claude", "DeepSeek"]),
+    dict(slug="talnex", num="03", name="TalNex", tint="#fbbf24", motif=motif_talnex, badge="HACKIIITD · TOP 4",
+         tagline="Verifies project claims by clicking through the live app and capturing proof.",
+         points=[
+             "An **LLM agent** that extracts claims from demo videos and resumes, then tests them on the live web app.",
+             "Drives the app through **TinyFish** with second-model verification and prompt-injection defenses.",
+             "Every verdict is backed by a **screenshot proof card**, with per-request cost logging.",
+         ],
+         metrics=[("Top 4", "of 7,000+ at HackIIITD"), ("6", "planted test apps"), ("2 of 3", "repeat-run agreement")],
+         stack=["Python", "Go", "Next.js", "PostgreSQL", "TinyFish", "OpenRouter"]),
+]
+
+
+def project(p):
+    W, u, tint = 1200, "p" + p["slug"], p["tint"]
+    lx, lw = 56, 600
+    rx, rw = 712, 432
+
+    # left column
+    y = 76
+    head = [f'<text x="{lx}" y="{y}" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="3" fill="{tint}">PROJECT {p["num"]}</text>']
+    if p["badge"]:
+        bx = lx + width(f'PROJECT {p["num"]}', "mono-500", 13, 3) + 20
+        bw = width(p["badge"], "mono-500", 11.5, 1.5) + 26
+        head.append(f'<rect x="{bx:.1f}" y="{y - 17}" width="{bw:.1f}" height="24" rx="12" fill="{tint}" fill-opacity=".14" stroke="{tint}" stroke-opacity=".6"/>'
+                    f'<text x="{bx + 13:.1f}" y="{y - 1}" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="1.5" fill="{tint}">{p["badge"]}</text>')
+    y += 54
+    head.append(f'<text x="{lx - 2}" y="{y}" font-family="{SANS}" font-weight="700" font-size="46" letter-spacing="-1" fill="url(#{u}name)">{p["name"]}</text>')
+    tl = wrap_rich(p["tagline"], 19, lw)
+    y += 38
+    head.append(rich_text(tl, lx, y, 19, 27, MUTED))
+    y += len(tl) * 27 + 22
+
+    pts = []
+    for i, t in enumerate(p["points"]):
+        lines = wrap_rich(t, 17, lw - 26)
+        pts.append(f"""<g opacity="0">{rise(0.5 + i * 0.12, 6, .7)}
+      <rect x="{lx}" y="{y - 11}" width="7" height="7" rx="1.5" transform="rotate(45 {lx + 3.5} {y - 7.5})" fill="{tint}"/>
+      {rich_text(lines, lx + 22, y, 17, 25, "#aeb9d4")}</g>""")
+        y += len(lines) * 25 + 12
+    chip_svg, left_bottom = chips(p["stack"], lx, y + 8, tint, maxw=lw)
+
+    # right column: motif + metric tiles
+    my, mh = 52, 150
+    motif = p["motif"](rx, my, rw, mh, tint)
+    ty = my + mh + 22
+    tgap = 12
+    tw = (rw - 2 * tgap) / 3
+    th = 112
+    tiles = "".join(metric_tile(rx + i * (tw + tgap), ty, round(tw, 1), th, v, l, tint, 0.4 + i * 0.12)
+                    for i, (v, l) in enumerate(p["metrics"]))
+    right_bottom = ty + th + 28
+    link_y = right_bottom + 6
+    H = max(left_bottom, link_y) + 44
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p['name'])}: {escape(p['tagline'])}">
+  <title>{escape(p['name'])} · {escape(p['tagline'])}</title>
+  <style>{font_css("inter-400", "inter-600", "inter-700", "mono-400", "mono-500")}</style>
+  <defs>{card_defs(W, H, u, tint)}
+    <linearGradient id="{u}name" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="{tint}"/></linearGradient>
+  </defs>
+  {card_body(W, H, u, [(980, 40, 300, "glowB", -40, 20, 17), (120, H, 260, "glowA", 40, -20, 19)])}
+  <g opacity="0">{rise(0.1)}{"".join(head)}</g>
+  {"".join(pts)}
+  <g opacity="0">{rise(0.9, 6, .7)}{chip_svg}</g>
+  <g opacity="0">{rise(0.3, 0, 1)}{motif}</g>
+  {tiles}
+  <text x="{rx + rw}" y="{link_y}" text-anchor="end" font-family="{MONO}" font-size="13" fill="#5d6a8a">view repository ↗</text>
+</svg>
+"""
+
+
 # --------------------------------------------------------------------------- main
 def main():
     if "--ttf" in sys.argv:
@@ -483,6 +797,9 @@ def main():
     write("hero.svg", hero())
     write("about.svg", about_card())
     write("footer.svg", footer())
+    write("experience.svg", experience())
+    for p in PROJECTS:
+        write(f"project-{p['slug']}.svg", project(p))
     for slug, num, title, cmd in SECTIONS:
         for theme in THEMES:
             write(f"h-{slug}-{theme}.svg", heading(num, title, cmd, theme))
