@@ -282,10 +282,10 @@ def hero(theme="dark"):
     name_w = width(name, "inter-700", fs, -1.5)
     nx = 44 + hi_w
     # roles
-    roles = ["Software Engineer", "AI Engineer", "Building Intelligent Systems"]
+    roles = ["B.Tech Student at MNNIT Allahabad", "Software & AI Developer"]
     rx, role_svg = 46, []
     for i, r in enumerate(roles):
-        role_svg.append(f'<text x="{rx:.1f}" y="250" font-family="{SANS}" font-size="27" fill="{t["sub"]}">{r}</text>')
+        role_svg.append(f'<text x="{rx:.1f}" y="250" font-family="{SANS}" font-size="27" fill="{t["sub"]}">{r.replace("&", "&amp;")}</text>')
         rx += width(r, "inter-400", 27)
         if i < len(roles) - 1:
             role_svg.append(f'<text x="{rx + 22:.1f}" y="249" font-family="{SANS}" font-size="27" fill="{t["muted"]}">|</text>')
@@ -293,8 +293,8 @@ def hero(theme="dark"):
     pill_txt = "Open to Opportunities"
     pw = width(pill_txt, "inter-500", 19) + 66
     pxx = W - 48 - pw
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Hi, I'm Abhay Agarwal. Software Engineer, AI Engineer, building intelligent systems. Open to opportunities.">
-  <title>Hi, I'm Abhay Agarwal · Software Engineer · AI Engineer</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Hi, I'm Abhay Agarwal. B.Tech student at MNNIT Allahabad, software and AI developer. Open to opportunities.">
+  <title>Hi, I'm Abhay Agarwal · B.Tech Student at MNNIT Allahabad · Software &amp; AI Developer</title>
   <style>{font_css("inter-400", "inter-500", "inter-700", "mono-400", "mono-500")}</style>
   <defs>
     <linearGradient id="nameg" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
@@ -361,7 +361,7 @@ def main():
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
     for theme in BANNER_THEMES:
-        write(f"top-{theme}.svg", hero(theme))
+        write(f"head-{theme}.svg", hero(theme))
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
             write(f"title-{slug}-{theme}.svg", heading(title, theme))
