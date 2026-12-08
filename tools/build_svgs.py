@@ -233,12 +233,47 @@ def button(icon, label):
 """
 
 
+# --------------------------------------------------------------------------- section headings
+HEADINGS = [
+    ("about", "About"),
+    ("experience", "Experience"),
+    ("projects", "Featured Projects"),
+    ("skills", "Technical Skills"),
+    ("achievements", "Achievements"),
+    ("analytics", "GitHub Analytics"),
+    ("contact", "Contact"),
+]
+HEADING_THEMES = {
+    "dark": {"title": "#f0f6fc", "bar": ACCENT, "line": "#30363d"},
+    "light": {"title": "#1f2328", "bar": "#3b5bdb", "line": "#d0d7de"},
+}
+
+
+def heading(title, theme):
+    """Static section heading: accent bar, bold title, hairline rule."""
+    t = HEADING_THEMES[theme]
+    W, H, size = 1200, 72, 34
+    tw = width(title, "inter-700", size, -0.6)
+    x1 = 24 + tw + 24
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(title)}">
+  <title>{escape(title)}</title>
+  <style>{font_css("inter-700")}</style>
+  <rect x="0" y="22" width="6" height="34" rx="3" fill="{t['bar']}"/>
+  <text x="24" y="51" font-family="{SANS}" font-weight="700" font-size="{size}" letter-spacing="-.6" fill="{t['title']}">{escape(title)}</text>
+  <line x1="{x1:.1f}" y1="40" x2="{W}" y2="40" stroke="{t['line']}" stroke-width="1.5"/>
+</svg>
+"""
+
+
 # --------------------------------------------------------------------------- main
 def main():
     if "--ttf" in sys.argv:
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
     write("banner.svg", hero())
+    for slug, title in HEADINGS:
+        for theme in HEADING_THEMES:
+            write(f"heading-{slug}-{theme}.svg", heading(title, theme))
     for slug, icon, label in BUTTONS:
         write(f"btn-{slug}.svg", button(icon, label))
 

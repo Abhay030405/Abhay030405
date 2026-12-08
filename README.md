@@ -9,7 +9,10 @@
   <a href="mailto:itsabhay@abhay.si"><img height="38" alt="Email: itsabhay@abhay.si" src="assets/btn-email.svg" /></a>
 </p>
 
-## About
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-about-dark.svg" />
+  <img width="100%" alt="About" src="assets/heading-about-light.svg" />
+</picture>
 
 I'm a B.Tech student at **MNNIT Allahabad** (Electrical Engineering, 2024 – present), working across **software engineering and AI**. I build agentic systems: LLMs that plan, call tools, retrieve context and act, with the engineering around them that makes them reliable, such as model routing, failover, permission gates and tests.
 
@@ -17,7 +20,10 @@ I care most about **measurement**. When I build a model-driven system, I also bu
 
 **Focus:** Agentic AI · LLMs · RAG · Multi-agent systems · LLM evaluation
 
-## Experience
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-experience-dark.svg" />
+  <img width="100%" alt="Experience" src="assets/heading-experience-light.svg" />
+</picture>
 
 **Software Engineer Intern, Backend + AI Systems** · [EmployLabs](https://employlabs.ai/)<br />
 <sub>Mar 2026 – Jul 2026 · Remote</sub>
@@ -29,7 +35,10 @@ I care most about **measurement**. When I build a model-driven system, I also bu
 
 <sub>Python · Anthropic API · Multi-agent systems · Qdrant · RAG · LLM evaluation</sub>
 
-## Featured Projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-projects-dark.svg" />
+  <img width="100%" alt="Featured Projects" src="assets/heading-projects-light.svg" />
+</picture>
 
 ### [Orbi](https://github.com/Abhay030405/Orbi-voice-agent-inside-your-PC)
 Hands-free voice and gesture control of Windows for people who cannot use a keyboard or mouse.
@@ -58,7 +67,10 @@ Verifies project claims by clicking through the live app and capturing proof.
 
 <img alt="Python, Go, Next.js, PostgreSQL, Docker, OpenRouter, Azure AI Foundry, TinyFish" src="assets/stack-talnex.svg" />
 
-## Technical Skills
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-skills-dark.svg" />
+  <img width="100%" alt="Technical Skills" src="assets/heading-skills-light.svg" />
+</picture>
 
 <table>
   <tr>
@@ -87,7 +99,10 @@ Verifies project claims by clicking through the live app and capturing proof.
   </tr>
 </table>
 
-## Achievements
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-achievements-dark.svg" />
+  <img width="100%" alt="Achievements" src="assets/heading-achievements-light.svg" />
+</picture>
 
 | Result | Event | Organiser |
 | :-- | :-- | :-- |
@@ -98,7 +113,10 @@ Verifies project claims by clicking through the live app and capturing proof.
 | **Winner** | Robowars, BotRush 2025 | Robotics Club, MNNIT |
 | **Pupil** · peak rating 1398 | [Codeforces](https://codeforces.com/profile/absolutabhay) | Competitive programming |
 
-## GitHub Analytics
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-analytics-dark.svg" />
+  <img width="100%" alt="GitHub Analytics" src="assets/heading-analytics-light.svg" />
+</picture>
 
 <p align="center">
   <picture>
@@ -129,7 +147,10 @@ Verifies project claims by clicking through the live app and capturing proof.
 </p>
 -->
 
-## Contact
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-contact-dark.svg" />
+  <img width="100%" alt="Contact" src="assets/heading-contact-light.svg" />
+</picture>
 
 Open to conversations about agentic AI, LLM evaluation and backend systems, and to internship and engineering roles.
 
