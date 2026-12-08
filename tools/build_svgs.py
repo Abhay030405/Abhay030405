@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "tools" / "fonts"
 OUT = ROOT / "assets"
 
-CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "·—–→❯▌•’“”…↗✓"
+CHARS = "".join(chr(c) for c in range(0x20, 0x7F)) + "·—–→❯▌•’“”…↗✓|"
 
 # name -> (source font, axis location)
 FACES = {
@@ -115,7 +115,7 @@ def write(name, svg):
 
 
 # --------------------------------------------------------------------------- palette
-ACCENT = "#c8916a"   # muted copper
+ACCENT = "#8b7bff"   # banner purple
 COPPER = ACCENT
 CREAM = "#f3ece3"
 INK = "#e6edf3"
@@ -174,61 +174,6 @@ def typing_animation(lines, x0, y, size, cycle_per_line=4.6, color=INK, cursor_c
     return "".join(out)
 
 
-def hero():
-    """Muted, warm banner: espresso/charcoal ground, copper accent, cream type."""
-    W, H = 1200, 300
-    lines = [
-        "building agentic systems that hold up in production",
-        "multi-agent orchestration · RAG · tool use · MCP",
-        "evaluating LLMs against ground truth",
-    ]
-    facts = [
-        ("EXPERIENCE", "Software Engineer Intern · EmployLabs"),
-        ("FOCUS", "Agentic AI · RAG · LLM Evaluation"),
-        ("EDUCATION", "B.Tech · MNNIT Allahabad"),
-    ]
-    px, py, pw, ph = 790, 54, 356, 192
-    fact_svg = []
-    for i, (label, value) in enumerate(facts):
-        y = py + 46 + i * 55
-        fact_svg.append(
-            f'<text x="{px + 30}" y="{y}" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="2" fill="{COPPER}">{label}</text>'
-            f'<text x="{px + 30}" y="{y + 24}" font-family="{SANS}" font-weight="600" font-size="17" fill="{CREAM}">{escape(value)}</text>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Abhay Agarwal, Software Engineer and AI Engineer. Experience: Software Engineer Intern at EmployLabs. Focus: Agentic AI, RAG, LLM evaluation. Education: B.Tech, MNNIT Allahabad.">
-  <title>Abhay Agarwal · Software Engineer · AI Engineer</title>
-  <style>{font_css("inter-400", "inter-600", "inter-700", "mono-400", "mono-500")}</style>
-  <defs>
-    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14110e"/><stop offset=".55" stop-color="#1c1713"/><stop offset="1" stop-color="#241c16"/></linearGradient>
-    <radialGradient id="warm" cx=".92" cy=".05" r=".6"><stop offset="0" stop-color="{COPPER}" stop-opacity=".22"/><stop offset="1" stop-color="{COPPER}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="cool" cx=".05" cy="1" r=".5"><stop offset="0" stop-color="#5f7468" stop-opacity=".18"/><stop offset="1" stop-color="#5f7468" stop-opacity="0"/></radialGradient>
-    <pattern id="lines" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity=".025"/></pattern>
-    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{COPPER}" stop-opacity="0"/><stop offset=".5" stop-color="{COPPER}" stop-opacity=".8"/><stop offset="1" stop-color="{COPPER}" stop-opacity="0"/></linearGradient>
-    <clipPath id="c"><rect width="{W}" height="{H}" rx="16"/></clipPath>
-  </defs>
-  <g clip-path="url(#c)">
-    <rect width="{W}" height="{H}" fill="url(#base)"/>
-    <rect width="{W}" height="{H}" fill="url(#lines)"/>
-    <rect width="{W}" height="{H}" fill="url(#warm)"/>
-    <rect width="{W}" height="{H}" fill="url(#cool)"/>
-    <rect x="0" y="{H - 2}" width="{W}" height="2" fill="url(#edge)"/>
-  </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
-
-  <rect x="64" y="70" width="20" height="2" rx="1" fill="{COPPER}"/>
-  <text x="96" y="76" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="2.5" fill="{COPPER}">SOFTWARE ENGINEER  ·  AI ENGINEER</text>
-  <text x="60" y="148" font-family="{SANS}" font-weight="700" font-size="62" letter-spacing="-1.5" fill="{CREAM}">Abhay Agarwal</text>
-  <text x="64" y="191" font-family="{SANS}" font-size="19" fill="#b3a797">I build agentic AI systems, and the evaluations that prove they work.</text>
-  <rect x="64" y="214" width="660" height="42" rx="10" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".08"/>
-  <text x="82" y="240" font-family="{MONO}" font-size="15" fill="{COPPER}">›</text>
-  {typing_animation(lines, 100, 240, 15, color="#e9e1d6", cursor_color=COPPER)}
-
-  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".08"/>
-  <rect x="{px}" y="{py + 22}" width="3" height="{ph - 44}" rx="1.5" fill="{COPPER}"/>
-  {"".join(fact_svg)}
-</svg>
-"""
-
-
 # --------------------------------------------------------------------------- buttons
 ICONS = {
     "globe": '<g fill="none" stroke="{c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 3.8 9.5A14.5 14.5 0 0 1 12 21.5 14.5 14.5 0 0 1 8.2 12 14.5 14.5 0 0 1 12 2.5z"/></g>',
@@ -252,10 +197,148 @@ def button(icon, label):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}">
   <title>{escape(label)}</title>
   <style>{font_css("inter-500")}</style>
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16120f"/><stop offset="1" stop-color="#231b15"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#1a1830"/></linearGradient></defs>
   <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="{(H - 1) / 2}" fill="url(#g)" stroke="{ACCENT}" stroke-opacity=".35"/>
   <g transform="translate(18 {(H - 18) / 2}) scale(.75)">{ICONS[icon].format(c=ACCENT)}</g>
   <text x="46" y="{H / 2 + 5.3}" font-family="{SANS}" font-weight="500" font-size="{size}" fill="{INK}">{escape(label)}</text>
+</svg>
+"""
+
+
+# --------------------------------------------------------------------------- banner (reference layout)
+BANNER_THEMES = {
+    "dark": dict(ink="#f0f6fc", sub="#c9d1d9", muted="#8b949e", line="#30363d", pill_bg="#0d1117", pill_bd="#30363d",
+                 term_txt="#e6edf3", ok_bg="#0f1f17", ok_bd="#1f5133", ok_txt="#e6edf3", desk="#1c1b2e", desk_top="#2b2945",
+                 glow=.55, icon="#e6edf3"),
+    "light": dict(ink="#1f2328", sub="#424a53", muted="#6e7781", line="#d0d7de", pill_bg="#f6f8fa", pill_bd="#d0d7de",
+                  term_txt="#1f2328", ok_bg="#effaf3", ok_bd="#aee5c2", ok_txt="#1f2328", desk="#d9d6ec", desk_top="#ebe8f7",
+                  glow=.18, icon="#1f2328"),
+}
+
+def desk_scene(t, x0=0):
+    """Flat illustration: desk, laptop with code, plant, labelled book stack, mug."""
+    P = "#8b7bff"
+    out = []
+    # ambient glow behind the laptop
+    out.append(f'<ellipse cx="{1195 + x0}" cy="260" rx="260" ry="170" fill="url(#bglow)" opacity="{t["glow"]}"/>')
+    # plant (behind books)
+    px, py = 1006 + x0, 304
+    out.append(f'<path d="M{px - 24} {py} h48 l-6 70 h-36 z" fill="#6d4fd8"/><rect x="{px - 27}" y="{py - 6}" width="54" height="10" rx="3" fill="#7c5ff0"/>')
+    leaves = [("M0 0 C -10 -40 -48 -60 -70 -58 C -58 -28 -30 -8 0 0", "#2f9e5a"),
+              ("M0 0 C 6 -46 30 -82 58 -92 C 56 -52 34 -18 0 0", "#3fbf6f"),
+              ("M0 0 C -2 -40 -10 -80 -4 -116 C 16 -84 14 -36 0 0", "#36ad63"),
+              ("M0 0 C 14 -22 44 -34 70 -30 C 56 -10 28 2 0 0", "#2a8f50")]
+    for d, c in leaves:
+        out.append(f'<path d="{d}" transform="translate({px} {py - 4})" fill="{c}"/>')
+    out.append(f'<path d="M{px} {py - 4} v-70" stroke="#2a8f50" stroke-width="3"/>')
+    # book stack
+    labels = ["Systems", "Agentic AI", "LLMs", "AI / ML"]
+    for i, lab in enumerate(labels):
+        bx = 846 + x0 + (i % 2) * 6
+        by = 392 - 36 * (i + 1)
+        out.append(f'<rect x="{bx}" y="{by}" width="168" height="33" rx="4" fill="#23213a" stroke="#3a3760"/>'
+                   f'<rect x="{bx + 160}" y="{by + 2}" width="6" height="29" rx="2" fill="{P}" opacity=".85"/>'
+                   f'<text x="{bx + 80}" y="{by + 22}" text-anchor="middle" font-family="{SANS}" font-weight="500" font-size="15" fill="#e4e2f5">{escape(lab)}</text>')
+    # laptop screen
+    sx, sy, sw, sh = 1070 + x0, 138, 300, 214
+    out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="14" fill="#262439" stroke="{P}" stroke-opacity=".7" stroke-width="2"/>'
+               f'<rect x="{sx + 10}" y="{sy + 10}" width="{sw - 20}" height="{sh - 20}" rx="8" fill="#0f0e1c"/>'
+               f'<circle cx="{sx + 26}" cy="{sy + 26}" r="4" fill="#ff5f57"/><circle cx="{sx + 40}" cy="{sy + 26}" r="4" fill="#febc2e"/><circle cx="{sx + 54}" cy="{sy + 26}" r="4" fill="#28c840"/>')
+    code = [(0, 70, "#a78bfa"), (1, 120, "#60a5fa"), (2, 90, "#34d399"), (2, 140, "#c084fc"), (1, 60, "#60a5fa"),
+            (2, 110, "#f472b6"), (3, 80, "#34d399"), (2, 130, "#a78bfa"), (1, 50, "#60a5fa"), (0, 40, "#c084fc")]
+    for i, (ind, w, c) in enumerate(code):
+        y = sy + 46 + i * 15
+        out.append(f'<rect x="{sx + 24}" y="{y}" width="6" height="4" rx="2" fill="#3b3a55"/>'
+                   f'<rect x="{sx + 42 + ind * 16}" y="{y}" width="{w}" height="4" rx="2" fill="{c}" opacity=".85"/>')
+    # cursor line on screen
+    out.append(f'<rect x="{sx + 42}" y="{sy + 46 + 10 * 15}" width="8" height="5" fill="#e6e6f0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" repeatCount="indefinite"/></rect>')
+    # laptop base
+    out.append(f'<path d="M{sx - 26} {sy + sh + 6} H{sx + sw + 26} L{sx + sw + 52} 392 H{sx - 52} Z" fill="#3a3856" stroke="{P}" stroke-opacity=".45"/>'
+               f'<rect x="{sx + sw / 2 - 40}" y="{386}" width="80" height="5" rx="2.5" fill="#26243a"/>')
+    # mug
+    mx, my = 1414 + x0, 330
+    out.append(f'<path d="M{mx + 48} {my + 14} a16 16 0 0 1 0 34" fill="none" stroke="#25233b" stroke-width="8"/>'
+               f'<rect x="{mx}" y="{my}" width="52" height="62" rx="8" fill="#25233b" stroke="#3a3760"/>'
+               f'<text x="{mx + 26}" y="{my + 38}" text-anchor="middle" font-family="{MONO}" font-weight="500" font-size="16" fill="{P}">&lt;/&gt;</text>')
+    # desk
+    out.append(f'<rect x="{810 + x0}" y="392" width="690" height="16" rx="8" fill="{t["desk_top"]}"/>'
+               f'<rect x="{830 + x0}" y="408" width="650" height="10" rx="5" fill="{t["desk"]}"/>'
+               f'<rect x="{810 + x0}" y="392" width="690" height="2" rx="1" fill="{P}" opacity=".6"/>')
+    return "".join(out)
+
+
+def hero(theme="dark"):
+    """Transparent banner modelled on the user's reference: greeting, roles, terminal, links, desk scene."""
+    t = BANNER_THEMES[theme]
+    W, H = 1660, 470
+    P = "#8b7bff"
+    lines = [
+        "Agentic AI, LLMs, RAG, and Real-World AI Applications",
+        "Multi-agent orchestration · tool use · MCP",
+        "Evaluating LLMs against ground truth",
+    ]
+    # headline geometry
+    hi = "Hi, I'm "
+    name = "Abhay Agarwal"
+    fs = 76
+    hi_w = width(hi, "inter-700", fs, -1.5)
+    name_w = width(name, "inter-700", fs, -1.5)
+    nx = 44 + hi_w
+    # roles
+    roles = ["Software Engineer", "AI Engineer", "Building Intelligent Systems"]
+    rx, role_svg = 46, []
+    for i, r in enumerate(roles):
+        role_svg.append(f'<text x="{rx:.1f}" y="250" font-family="{SANS}" font-size="27" fill="{t["sub"]}">{r}</text>')
+        rx += width(r, "inter-400", 27)
+        if i < len(roles) - 1:
+            role_svg.append(f'<text x="{rx + 22:.1f}" y="249" font-family="{SANS}" font-size="27" fill="{t["muted"]}">|</text>')
+            rx += 56
+    # links row
+    link_icons = {
+        "GitHub": ICONS["github"], "LinkedIn": ICONS["linkedin"], "Portfolio": ICONS["globe"], "Email": ICONS["mail"],
+    }
+    lx, links = 46, []
+    for i, (lab, ic) in enumerate(link_icons.items()):
+        links.append(f'<g transform="translate({lx} 403) scale(1.1)">{ic.format(c=t["icon"])}</g>'
+                     f'<text x="{lx + 40}" y="424" font-family="{SANS}" font-size="22" fill="{t["sub"]}">{lab}</text>')
+        lx += 40 + width(lab, "inter-400", 22) + 30
+        if i < 3:
+            links.append(f'<line x1="{lx:.1f}" y1="402" x2="{lx:.1f}" y2="432" stroke="{t["line"]}" stroke-width="2"/>')
+            lx += 30
+    pill_txt = "Open to Opportunities"
+    pw = width(pill_txt, "inter-500", 19) + 66
+    pxx = W - 48 - pw
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Hi, I'm Abhay Agarwal. Software Engineer, AI Engineer, building intelligent systems. Open to opportunities.">
+  <title>Hi, I'm Abhay Agarwal · Software Engineer · AI Engineer</title>
+  <style>{font_css("inter-400", "inter-500", "inter-700", "mono-400", "mono-500")}</style>
+  <defs>
+    <linearGradient id="nameg" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <linearGradient id="rule" x1="0" x2="1"><stop offset="0" stop-color="{P}" stop-opacity=".8"/><stop offset="1" stop-color="{P}" stop-opacity="0"/></linearGradient>
+    <radialGradient id="bglow"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <text x="44" y="70" font-family="{MONO}" font-weight="500" font-size="28" fill="{P}">&lt;/&gt;</text>
+  <text x="104" y="68" font-family="{SANS}" font-weight="500" font-size="19" letter-spacing="7" fill="{t['sub']}">ABHAY AGARWAL</text>
+  <rect x="400" y="60" width="230" height="2" fill="url(#rule)"/>
+
+  <rect x="{pxx:.1f}" y="36" width="{pw:.1f}" height="46" rx="23" fill="{t['ok_bg']}" stroke="{t['ok_bd']}"/>
+  <circle cx="{pxx + 26:.1f}" cy="59" r="7" fill="#22c55e"><animate attributeName="opacity" values="1;.45;1" dur="2s" repeatCount="indefinite"/></circle>
+  <text x="{pxx + 44:.1f}" y="66" font-family="{SANS}" font-weight="500" font-size="19" fill="{t['ok_txt']}">{pill_txt}</text>
+
+  <text x="{nx:.1f}" y="184" font-family="{SANS}" font-weight="700" font-size="{fs}" letter-spacing="-1.5" fill="url(#nameg)" filter="url(#soft)" opacity="{t['glow']}">{name}</text>
+  <text x="44" y="184" font-family="{SANS}" font-weight="700" font-size="{fs}" letter-spacing="-1.5" fill="{t['ink']}">{hi}<tspan fill="url(#nameg)">{name}</tspan></text>
+  <text x="{nx + name_w + 22:.1f}" y="178" font-family="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif" font-size="58">👋</text>
+
+  {"".join(role_svg)}
+
+  <rect x="44" y="292" width="760" height="62" rx="31" fill="{t['pill_bg']}" stroke="{t['pill_bd']}" stroke-width="1.5"/>
+  <text x="76" y="331" font-family="{MONO}" font-weight="500" font-size="22" fill="#22c55e">&gt;</text>
+  {typing_animation(lines, 106, 331, 20, color=t['term_txt'], cursor_color=t['term_txt'])}
+
+  {"".join(links)}
+
+  {desk_scene(t, x0=110)}
 </svg>
 """
 
@@ -272,7 +355,7 @@ HEADINGS = [
 ]
 HEADING_THEMES = {
     "dark": {"title": "#f0f6fc", "bar": ACCENT, "line": "#30363d"},
-    "light": {"title": "#1f2328", "bar": "#9a5b32", "line": "#d0d7de"},
+    "light": {"title": "#1f2328", "bar": "#6d4fd8", "line": "#d0d7de"},
 }
 
 
@@ -297,12 +380,13 @@ def main():
     if "--ttf" in sys.argv:
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
-    write("intro.svg", hero())
+    for theme in BANNER_THEMES:
+        write(f"hello-{theme}.svg", hero(theme))
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
-            write(f"section-{slug}-{theme}.svg", heading(title, theme))
+            write(f"title-{slug}-{theme}.svg", heading(title, theme))
     for slug, icon, label in BUTTONS:
-        write(f"button-{slug}.svg", button(icon, label))
+        write(f"link-{slug}.svg", button(icon, label))
 
 
 if __name__ == "__main__":
