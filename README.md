@@ -6,6 +6,7 @@
 </a>
 
 <p align="center">
+  <br />
   <a href="https://abhay.si"><img height="38" alt="Portfolio: abhay.si" src="assets/link-portfolio.svg" /></a>&nbsp;
   <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="38" alt="LinkedIn" src="assets/link-linkedin.svg" /></a>&nbsp;
   <a href="https://github.com/Abhay030405"><img height="38" alt="GitHub" src="assets/link-github.svg" /></a>&nbsp;
