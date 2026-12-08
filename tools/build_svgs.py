@@ -219,8 +219,6 @@ def desk_scene(t, x0=0):
     """Flat illustration: desk, laptop with code, plant, labelled book stack, mug."""
     P = "#8b7bff"
     out = []
-    # ambient glow behind the laptop
-    out.append(f'<ellipse cx="{1195 + x0}" cy="260" rx="260" ry="170" fill="url(#bglow)" opacity="{t["glow"]}"/>')
     # plant (behind books)
     px, py = 1006 + x0, 304
     out.append(f'<path d="M{px - 24} {py} h48 l-6 70 h-36 z" fill="#6d4fd8"/><rect x="{px - 27}" y="{py - 6}" width="54" height="10" rx="3" fill="#7c5ff0"/>')
@@ -237,11 +235,11 @@ def desk_scene(t, x0=0):
         bx = 846 + x0 + (i % 2) * 6
         by = 392 - 36 * (i + 1)
         out.append(f'<rect x="{bx}" y="{by}" width="168" height="33" rx="4" fill="#23213a" stroke="#3a3760"/>'
-                   f'<rect x="{bx + 160}" y="{by + 2}" width="6" height="29" rx="2" fill="{P}" opacity=".85"/>'
+                   f'<rect x="{bx + 160}" y="{by + 2}" width="6" height="29" rx="2" fill="#4a4766"/>'
                    f'<text x="{bx + 80}" y="{by + 22}" text-anchor="middle" font-family="{SANS}" font-weight="500" font-size="15" fill="#e4e2f5">{escape(lab)}</text>')
     # laptop screen
     sx, sy, sw, sh = 1070 + x0, 138, 300, 214
-    out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="14" fill="#262439" stroke="{P}" stroke-opacity=".7" stroke-width="2"/>'
+    out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="14" fill="#262439" stroke="#3a3856" stroke-width="2"/>'
                f'<rect x="{sx + 10}" y="{sy + 10}" width="{sw - 20}" height="{sh - 20}" rx="8" fill="#0f0e1c"/>'
                f'<circle cx="{sx + 26}" cy="{sy + 26}" r="4" fill="#ff5f57"/><circle cx="{sx + 40}" cy="{sy + 26}" r="4" fill="#febc2e"/><circle cx="{sx + 54}" cy="{sy + 26}" r="4" fill="#28c840"/>')
     code = [(0, 70, "#a78bfa"), (1, 120, "#60a5fa"), (2, 90, "#34d399"), (2, 140, "#c084fc"), (1, 60, "#60a5fa"),
@@ -253,7 +251,7 @@ def desk_scene(t, x0=0):
     # cursor line on screen
     out.append(f'<rect x="{sx + 42}" y="{sy + 46 + 10 * 15}" width="8" height="5" fill="#e6e6f0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" repeatCount="indefinite"/></rect>')
     # laptop base
-    out.append(f'<path d="M{sx - 26} {sy + sh + 6} H{sx + sw + 26} L{sx + sw + 52} 392 H{sx - 52} Z" fill="#3a3856" stroke="{P}" stroke-opacity=".45"/>'
+    out.append(f'<path d="M{sx - 26} {sy + sh + 6} H{sx + sw + 26} L{sx + sw + 52} 392 H{sx - 52} Z" fill="#3a3856"/>'
                f'<rect x="{sx + sw / 2 - 40}" y="{386}" width="80" height="5" rx="2.5" fill="#26243a"/>')
     # mug
     mx, my = 1414 + x0, 330
@@ -262,8 +260,7 @@ def desk_scene(t, x0=0):
                f'<text x="{mx + 26}" y="{my + 38}" text-anchor="middle" font-family="{MONO}" font-weight="500" font-size="16" fill="{P}">&lt;/&gt;</text>')
     # desk
     out.append(f'<rect x="{810 + x0}" y="392" width="690" height="16" rx="8" fill="{t["desk_top"]}"/>'
-               f'<rect x="{830 + x0}" y="408" width="650" height="10" rx="5" fill="{t["desk"]}"/>'
-               f'<rect x="{810 + x0}" y="392" width="690" height="2" rx="1" fill="{P}" opacity=".6"/>')
+               f'<rect x="{830 + x0}" y="408" width="650" height="10" rx="5" fill="{t["desk"]}"/>')
     return "".join(out)
 
 
@@ -314,7 +311,6 @@ def hero(theme="dark"):
   <defs>
     <linearGradient id="nameg" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
     <linearGradient id="rule" x1="0" x2="1"><stop offset="0" stop-color="{P}" stop-opacity=".8"/><stop offset="1" stop-color="{P}" stop-opacity="0"/></linearGradient>
-    <radialGradient id="bglow"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
   </defs>
 
   <text x="44" y="70" font-family="{MONO}" font-weight="500" font-size="28" fill="{P}">&lt;/&gt;</text>
@@ -322,7 +318,7 @@ def hero(theme="dark"):
   <rect x="400" y="60" width="230" height="2" fill="url(#rule)"/>
 
   <rect x="{pxx:.1f}" y="36" width="{pw:.1f}" height="46" rx="23" fill="{t['ok_bg']}" stroke="{t['ok_bd']}"/>
-  <circle cx="{pxx + 26:.1f}" cy="59" r="7" fill="#22c55e"><animate attributeName="opacity" values="1;.45;1" dur="2s" repeatCount="indefinite"/></circle>
+  <circle cx="{pxx + 26:.1f}" cy="59" r="7" fill="#22c55e"/>
   <text x="{pxx + 44:.1f}" y="66" font-family="{SANS}" font-weight="500" font-size="19" fill="{t['ok_txt']}">{pill_txt}</text>
 
   <text x="44" y="184" font-family="{SANS}" font-weight="700" font-size="{fs}" letter-spacing="-1.5" fill="{t['ink']}">{hi}<tspan fill="url(#nameg)">{name}</tspan></text>
@@ -379,7 +375,7 @@ def main():
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
     for theme in BANNER_THEMES:
-        write(f"hi-{theme}.svg", hero(theme))
+        write(f"intro-{theme}.svg", hero(theme))
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
             write(f"title-{slug}-{theme}.svg", heading(title, theme))
