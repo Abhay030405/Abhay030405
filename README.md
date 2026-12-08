@@ -1,9 +1,16 @@
 <a href="https://abhay.si">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg" />
-    <img width="100%" alt="Hi, I'm Abhay Agarwal. Software Engineer, AI Engineer, building intelligent systems. Open to opportunities." src="assets/intro-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/top-dark.svg" />
+    <img width="100%" alt="Hi, I'm Abhay Agarwal. Software Engineer, AI Engineer, building intelligent systems. Open to opportunities." src="assets/top-light.svg" />
   </picture>
 </a>
+
+<p align="center">
+  <a href="https://abhay.si"><img height="38" alt="Portfolio: abhay.si" src="assets/link-portfolio.svg" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/abhay-agarwal-mnnit"><img height="38" alt="LinkedIn" src="assets/link-linkedin.svg" /></a>&nbsp;
+  <a href="https://github.com/Abhay030405"><img height="38" alt="GitHub" src="assets/link-github.svg" /></a>&nbsp;
+  <a href="mailto:itsabhay@abhay.si"><img height="38" alt="Email: itsabhay@abhay.si" src="assets/link-email.svg" /></a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/title-about-dark.svg" />

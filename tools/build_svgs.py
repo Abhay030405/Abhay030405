@@ -265,9 +265,9 @@ def desk_scene(t, x0=0):
 
 
 def hero(theme="dark"):
-    """Transparent banner modelled on the user's reference: greeting, roles, terminal, links, desk scene."""
+    """Transparent banner modelled on the user's reference: greeting, roles, terminal, desk scene."""
     t = BANNER_THEMES[theme]
-    W, H = 1660, 470
+    W, H = 1660, 424
     P = "#8b7bff"
     lines = [
         "Agentic AI, LLMs, RAG, and Real-World AI Applications",
@@ -290,18 +290,6 @@ def hero(theme="dark"):
         if i < len(roles) - 1:
             role_svg.append(f'<text x="{rx + 22:.1f}" y="249" font-family="{SANS}" font-size="27" fill="{t["muted"]}">|</text>')
             rx += 56
-    # links row
-    link_icons = {
-        "GitHub": ICONS["github"], "LinkedIn": ICONS["linkedin"], "Portfolio": ICONS["globe"], "Email": ICONS["mail"],
-    }
-    lx, links = 46, []
-    for i, (lab, ic) in enumerate(link_icons.items()):
-        links.append(f'<g transform="translate({lx} 403) scale(1.1)">{ic.format(c=t["icon"])}</g>'
-                     f'<text x="{lx + 40}" y="424" font-family="{SANS}" font-size="22" fill="{t["sub"]}">{lab}</text>')
-        lx += 40 + width(lab, "inter-400", 22) + 30
-        if i < 3:
-            links.append(f'<line x1="{lx:.1f}" y1="402" x2="{lx:.1f}" y2="432" stroke="{t["line"]}" stroke-width="2"/>')
-            lx += 30
     pill_txt = "Open to Opportunities"
     pw = width(pill_txt, "inter-500", 19) + 66
     pxx = W - 48 - pw
@@ -329,8 +317,6 @@ def hero(theme="dark"):
   <rect x="44" y="292" width="760" height="62" rx="31" fill="{t['pill_bg']}" stroke="{t['pill_bd']}" stroke-width="1.5"/>
   <text x="76" y="331" font-family="{MONO}" font-weight="500" font-size="22" fill="#22c55e">&gt;</text>
   {typing_animation(lines, 106, 331, 20, color=t['term_txt'], cursor_color=t['term_txt'])}
-
-  {"".join(links)}
 
   {desk_scene(t, x0=110)}
 </svg>
@@ -375,7 +361,7 @@ def main():
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
     for theme in BANNER_THEMES:
-        write(f"intro-{theme}.svg", hero(theme))
+        write(f"top-{theme}.svg", hero(theme))
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
             write(f"title-{slug}-{theme}.svg", heading(title, theme))
