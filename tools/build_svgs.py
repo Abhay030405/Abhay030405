@@ -315,7 +315,6 @@ def hero(theme="dark"):
     <linearGradient id="nameg" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
     <linearGradient id="rule" x1="0" x2="1"><stop offset="0" stop-color="{P}" stop-opacity=".8"/><stop offset="1" stop-color="{P}" stop-opacity="0"/></linearGradient>
     <radialGradient id="bglow"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
-    <filter id="soft" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
 
   <text x="44" y="70" font-family="{MONO}" font-weight="500" font-size="28" fill="{P}">&lt;/&gt;</text>
@@ -326,7 +325,6 @@ def hero(theme="dark"):
   <circle cx="{pxx + 26:.1f}" cy="59" r="7" fill="#22c55e"><animate attributeName="opacity" values="1;.45;1" dur="2s" repeatCount="indefinite"/></circle>
   <text x="{pxx + 44:.1f}" y="66" font-family="{SANS}" font-weight="500" font-size="19" fill="{t['ok_txt']}">{pill_txt}</text>
 
-  <text x="{nx:.1f}" y="184" font-family="{SANS}" font-weight="700" font-size="{fs}" letter-spacing="-1.5" fill="url(#nameg)" filter="url(#soft)" opacity="{t['glow']}">{name}</text>
   <text x="44" y="184" font-family="{SANS}" font-weight="700" font-size="{fs}" letter-spacing="-1.5" fill="{t['ink']}">{hi}<tspan fill="url(#nameg)">{name}</tspan></text>
   <text x="{nx + name_w + 22:.1f}" y="178" font-family="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif" font-size="58">👋</text>
 
@@ -381,7 +379,7 @@ def main():
         i = sys.argv.index("--ttf")
         subset_fonts(sys.argv[i + 1], sys.argv[i + 2])
     for theme in BANNER_THEMES:
-        write(f"hello-{theme}.svg", hero(theme))
+        write(f"hi-{theme}.svg", hero(theme))
     for slug, title in HEADINGS:
         for theme in HEADING_THEMES:
             write(f"title-{slug}-{theme}.svg", heading(title, theme))

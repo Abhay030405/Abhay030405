@@ -1,7 +1,7 @@
 <a href="https://abhay.si">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hello-dark.svg" />
-    <img width="100%" alt="Hi, I'm Abhay Agarwal. Software Engineer, AI Engineer, building intelligent systems. Open to opportunities." src="assets/hello-light.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hi-dark.svg" />
+    <img width="100%" alt="Hi, I'm Abhay Agarwal. Software Engineer, AI Engineer, building intelligent systems. Open to opportunities." src="assets/hi-light.svg" />
   </picture>
 </a>
 
