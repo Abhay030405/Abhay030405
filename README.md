@@ -174,8 +174,8 @@ What I care about most is **measurement**. If I build a model-driven system, I a
     <img width="49%" alt="GitHub stats for Abhay030405" src="https://github-stats-extended.vercel.app/api?username=Abhay030405&show_icons=true&include_all_commits=true&card_width=440&border_radius=10&custom_title=GitHub%20Activity&bg_color=ffffff&title_color=3b5bdb&text_color=1f2328&icon_color=3b5bdb&ring_color=3b5bdb&border_color=d0d7de" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=Abhay030405&layout=compact&langs_count=6&hide=jupyter%20notebook,html,css,mdx,plpgsql&card_width=440&border_radius=10&custom_title=Most%20Used%20Languages&bg_color=0d1117&title_color=8aa4ff&text_color=c9d1d9&icon_color=8aa4ff&ring_color=8aa4ff&border_color=30363d" />
-    <img width="49%" alt="Most used languages" src="https://github-stats-extended.vercel.app/api/top-langs?username=Abhay030405&layout=compact&langs_count=6&hide=jupyter%20notebook,html,css,mdx,plpgsql&card_width=440&border_radius=10&custom_title=Most%20Used%20Languages&bg_color=ffffff&title_color=3b5bdb&text_color=1f2328&icon_color=3b5bdb&ring_color=3b5bdb&border_color=d0d7de" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=Abhay030405&layout=compact&langs_count=6&hide=jupyter%20notebook%2Chtml%2Ccss%2Cmdx%2Cplpgsql&card_width=440&border_radius=10&custom_title=Most%20Used%20Languages&bg_color=0d1117&title_color=8aa4ff&text_color=c9d1d9&icon_color=8aa4ff&ring_color=8aa4ff&border_color=30363d" />
+    <img width="49%" alt="Most used languages" src="https://github-stats-extended.vercel.app/api/top-langs?username=Abhay030405&layout=compact&langs_count=6&hide=jupyter%20notebook%2Chtml%2Ccss%2Cmdx%2Cplpgsql&card_width=440&border_radius=10&custom_title=Most%20Used%20Languages&bg_color=ffffff&title_color=3b5bdb&text_color=1f2328&icon_color=3b5bdb&ring_color=3b5bdb&border_color=d0d7de" />
   </picture>
 </p>
 
